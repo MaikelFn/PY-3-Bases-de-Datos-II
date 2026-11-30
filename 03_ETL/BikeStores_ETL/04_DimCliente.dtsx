@@ -1,0 +1,727 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/30/2026 2:50:05 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-386P66Q"
+  DTS:CreatorName="DESKTOP-386P66Q\julia"
+  DTS:DTSID="{6F53387D-E71F-4957-8B3E-3AE2093BD999}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="2058"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:ProtectionLevel="0"
+  DTS:VersionBuild="5"
+  DTS:VersionGUID="{097455EC-9144-483F-AA79-256CC281DDA6}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT_Extraer_Clientes"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{7F9602C0-3AF2-4894-93C2-AC84168332C3}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT_Extraer_Clientes"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT_Extraer_Clientes\DST_StageCliente"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="DST_StageCliente"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[stg].[StgCliente]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">true</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Extraer_Clientes\DST_StageCliente.Connections[OleDbConnection]"
+                  connectionManagerID="{34A64E80-210A-4CDC-B83A-91DEF9FA2147}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_Destino_DW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_Extraer_Clientes\DST_StageCliente.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Extraer_Clientes\DST_StageCliente.Inputs[OLE DB Destination Input].Columns[ClienteID]"
+                      cachedDataType="i4"
+                      cachedName="ClienteID"
+                      externalMetadataColumnId="Package\DFT_Extraer_Clientes\DST_StageCliente.Inputs[OLE DB Destination Input].ExternalColumns[ClienteID]"
+                      lineageId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Output].Columns[ClienteID]" />
+                    <inputColumn
+                      refId="Package\DFT_Extraer_Clientes\DST_StageCliente.Inputs[OLE DB Destination Input].Columns[NombreCompleto]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="511"
+                      cachedName="NombreCompleto"
+                      externalMetadataColumnId="Package\DFT_Extraer_Clientes\DST_StageCliente.Inputs[OLE DB Destination Input].ExternalColumns[NombreCompleto]"
+                      lineageId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Output].Columns[NombreCompleto]" />
+                    <inputColumn
+                      refId="Package\DFT_Extraer_Clientes\DST_StageCliente.Inputs[OLE DB Destination Input].Columns[Telefono]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="25"
+                      cachedName="Telefono"
+                      externalMetadataColumnId="Package\DFT_Extraer_Clientes\DST_StageCliente.Inputs[OLE DB Destination Input].ExternalColumns[Telefono]"
+                      lineageId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Output].Columns[Telefono]" />
+                    <inputColumn
+                      refId="Package\DFT_Extraer_Clientes\DST_StageCliente.Inputs[OLE DB Destination Input].Columns[Correo]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="Correo"
+                      externalMetadataColumnId="Package\DFT_Extraer_Clientes\DST_StageCliente.Inputs[OLE DB Destination Input].ExternalColumns[Correo]"
+                      lineageId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Output].Columns[Correo]" />
+                    <inputColumn
+                      refId="Package\DFT_Extraer_Clientes\DST_StageCliente.Inputs[OLE DB Destination Input].Columns[Direccion]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="Direccion"
+                      externalMetadataColumnId="Package\DFT_Extraer_Clientes\DST_StageCliente.Inputs[OLE DB Destination Input].ExternalColumns[Direccion]"
+                      lineageId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Output].Columns[Direccion]" />
+                    <inputColumn
+                      refId="Package\DFT_Extraer_Clientes\DST_StageCliente.Inputs[OLE DB Destination Input].Columns[Ciudad]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Ciudad"
+                      externalMetadataColumnId="Package\DFT_Extraer_Clientes\DST_StageCliente.Inputs[OLE DB Destination Input].ExternalColumns[Ciudad]"
+                      lineageId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Output].Columns[Ciudad]" />
+                    <inputColumn
+                      refId="Package\DFT_Extraer_Clientes\DST_StageCliente.Inputs[OLE DB Destination Input].Columns[Estado]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="25"
+                      cachedName="Estado"
+                      externalMetadataColumnId="Package\DFT_Extraer_Clientes\DST_StageCliente.Inputs[OLE DB Destination Input].ExternalColumns[Estado]"
+                      lineageId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Output].Columns[Estado]" />
+                    <inputColumn
+                      refId="Package\DFT_Extraer_Clientes\DST_StageCliente.Inputs[OLE DB Destination Input].Columns[CodigoPostal]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="5"
+                      cachedName="CodigoPostal"
+                      externalMetadataColumnId="Package\DFT_Extraer_Clientes\DST_StageCliente.Inputs[OLE DB Destination Input].ExternalColumns[CodigoPostal]"
+                      lineageId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Output].Columns[CodigoPostal]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Extraer_Clientes\DST_StageCliente.Inputs[OLE DB Destination Input].ExternalColumns[ClienteID]"
+                      dataType="i4"
+                      name="ClienteID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Extraer_Clientes\DST_StageCliente.Inputs[OLE DB Destination Input].ExternalColumns[NombreCompleto]"
+                      codePage="1252"
+                      dataType="str"
+                      length="511"
+                      name="NombreCompleto" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Extraer_Clientes\DST_StageCliente.Inputs[OLE DB Destination Input].ExternalColumns[Telefono]"
+                      codePage="1252"
+                      dataType="str"
+                      length="25"
+                      name="Telefono" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Extraer_Clientes\DST_StageCliente.Inputs[OLE DB Destination Input].ExternalColumns[Correo]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="Correo" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Extraer_Clientes\DST_StageCliente.Inputs[OLE DB Destination Input].ExternalColumns[Direccion]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="Direccion" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Extraer_Clientes\DST_StageCliente.Inputs[OLE DB Destination Input].ExternalColumns[Ciudad]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Ciudad" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Extraer_Clientes\DST_StageCliente.Inputs[OLE DB Destination Input].ExternalColumns[Estado]"
+                      codePage="1252"
+                      dataType="str"
+                      length="25"
+                      name="Estado" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Extraer_Clientes\DST_StageCliente.Inputs[OLE DB Destination Input].ExternalColumns[CodigoPostal]"
+                      codePage="1252"
+                      dataType="str"
+                      length="5"
+                      name="CodigoPostal" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Extraer_Clientes\DST_StageCliente.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\DFT_Extraer_Clientes\DST_StageCliente.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Clientes\DST_StageCliente.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Extraer_Clientes\DST_StageCliente.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Clientes\DST_StageCliente.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Extraer_Clientes\DST_StageCliente.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Extraer_Clientes\SRC_Clientes"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="SRC_Clientes"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT
+    customer_id AS ClienteID,
+    CAST(
+        CONCAT(first_name, ' ', last_name)
+        AS VARCHAR(511)
+    ) AS NombreCompleto,
+    phone AS Telefono,
+    email AS Correo,
+    street AS Direccion,
+    city AS Ciudad,
+    state AS Estado,
+    zip_code AS CodigoPostal
+FROM sales.customers;</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Extraer_Clientes\SRC_Clientes.Connections[OleDbConnection]"
+                  connectionManagerID="{80652E5D-C352-4491-B75E-456B72CAAB4E}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_Origen_BikeStores]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Output].Columns[ClienteID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Output].ExternalColumns[ClienteID]"
+                      lineageId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Output].Columns[ClienteID]"
+                      name="ClienteID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Output].Columns[NombreCompleto]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Output].ExternalColumns[NombreCompleto]"
+                      length="511"
+                      lineageId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Output].Columns[NombreCompleto]"
+                      name="NombreCompleto"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Output].Columns[Telefono]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Output].ExternalColumns[Telefono]"
+                      length="25"
+                      lineageId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Output].Columns[Telefono]"
+                      name="Telefono"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Output].Columns[Correo]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Output].ExternalColumns[Correo]"
+                      length="255"
+                      lineageId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Output].Columns[Correo]"
+                      name="Correo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Output].Columns[Direccion]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Output].ExternalColumns[Direccion]"
+                      length="255"
+                      lineageId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Output].Columns[Direccion]"
+                      name="Direccion"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Output].Columns[Ciudad]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Output].ExternalColumns[Ciudad]"
+                      length="50"
+                      lineageId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Output].Columns[Ciudad]"
+                      name="Ciudad"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Output].Columns[Estado]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Output].ExternalColumns[Estado]"
+                      length="25"
+                      lineageId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Output].Columns[Estado]"
+                      name="Estado"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Output].Columns[CodigoPostal]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Output].ExternalColumns[CodigoPostal]"
+                      length="5"
+                      lineageId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Output].Columns[CodigoPostal]"
+                      name="CodigoPostal"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Output].ExternalColumns[ClienteID]"
+                      dataType="i4"
+                      name="ClienteID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Output].ExternalColumns[NombreCompleto]"
+                      codePage="1252"
+                      dataType="str"
+                      length="511"
+                      name="NombreCompleto" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Output].ExternalColumns[Telefono]"
+                      codePage="1252"
+                      dataType="str"
+                      length="25"
+                      name="Telefono" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Output].ExternalColumns[Correo]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="Correo" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Output].ExternalColumns[Direccion]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="Direccion" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Output].ExternalColumns[Ciudad]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Ciudad" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Output].ExternalColumns[Estado]"
+                      codePage="1252"
+                      dataType="str"
+                      length="25"
+                      name="Estado" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Output].ExternalColumns[CodigoPostal]"
+                      codePage="1252"
+                      dataType="str"
+                      length="5"
+                      name="CodigoPostal" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Error Output].Columns[ClienteID]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Error Output].Columns[ClienteID]"
+                      name="ClienteID" />
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Error Output].Columns[NombreCompleto]"
+                      codePage="1252"
+                      dataType="str"
+                      length="511"
+                      lineageId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Error Output].Columns[NombreCompleto]"
+                      name="NombreCompleto" />
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Error Output].Columns[Telefono]"
+                      codePage="1252"
+                      dataType="str"
+                      length="25"
+                      lineageId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Error Output].Columns[Telefono]"
+                      name="Telefono" />
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Error Output].Columns[Correo]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Error Output].Columns[Correo]"
+                      name="Correo" />
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Error Output].Columns[Direccion]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Error Output].Columns[Direccion]"
+                      name="Direccion" />
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Error Output].Columns[Ciudad]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Error Output].Columns[Ciudad]"
+                      name="Ciudad" />
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Error Output].Columns[Estado]"
+                      codePage="1252"
+                      dataType="str"
+                      length="25"
+                      lineageId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Error Output].Columns[Estado]"
+                      name="Estado" />
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Error Output].Columns[CodigoPostal]"
+                      codePage="1252"
+                      dataType="str"
+                      length="5"
+                      lineageId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Error Output].Columns[CodigoPostal]"
+                      name="CodigoPostal" />
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT_Extraer_Clientes.Paths[OLE DB Source Output]"
+              endId="Package\DFT_Extraer_Clientes\DST_StageCliente.Inputs[OLE DB Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\DFT_Extraer_Clientes\SRC_Clientes.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL_Limpiar_StageCliente"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Limpia la tabla intermedia antes de extraer clientes."
+      DTS:DTSID="{2BEBC27D-0471-45FB-860E-61EB9E150ECD}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL_Limpiar_StageCliente"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{34A64E80-210A-4CDC-B83A-91DEF9FA2147}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE stg.StgCliente;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL_Procesar_Clientes_SCD2"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Administra las versiones históricas de los clientes mediante SCD2."
+      DTS:DTSID="{04CE919B-54E7-4846-A471-DE1469A525AE}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL_Procesar_Clientes_SCD2"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{34A64E80-210A-4CDC-B83A-91DEF9FA2147}"
+          SQLTask:SqlStatementSource="SET NOCOUNT ON;&#xA;SET XACT_ABORT ON;&#xA;&#xA;BEGIN TRY&#xA;    BEGIN TRANSACTION;&#xA;&#xA;    DECLARE @Ahora DATETIME2(0) = SYSDATETIME();&#xA;&#xA;    -- 1. Identificar clientes cuyos atributos cambiaron&#xA;    SELECT&#xA;        d.ClienteKey,&#xA;        d.ClienteID,&#xA;        CASE&#xA;            WHEN @Ahora &lt;= d.FechaInicio&#xA;                THEN DATEADD(SECOND, 1, d.FechaInicio)&#xA;            ELSE @Ahora&#xA;        END AS FechaCambio&#xA;    INTO #ClientesModificados&#xA;    FROM dim.DimCliente AS d&#xA;    INNER JOIN stg.StgCliente AS s&#xA;        ON d.ClienteID = s.ClienteID&#xA;    WHERE d.EsActual = 1&#xA;        AND EXISTS (&#xA;            SELECT&#xA;                s.NombreCompleto,&#xA;                s.Telefono,&#xA;                s.Correo,&#xA;                s.Direccion,&#xA;                s.Ciudad,&#xA;                s.Estado,&#xA;                s.CodigoPostal&#xA;&#xA;            EXCEPT&#xA;&#xA;            SELECT&#xA;                d.NombreCompleto,&#xA;                d.Telefono,&#xA;                d.Correo,&#xA;                d.Direccion,&#xA;                d.Ciudad,&#xA;                d.Estado,&#xA;                d.CodigoPostal&#xA;        );&#xA;&#xA;    -- 2. Cerrar las versiones anteriores&#xA;    UPDATE d&#xA;    SET&#xA;        d.FechaFin = m.FechaCambio,&#xA;        d.EsActual = 0&#xA;    FROM dim.DimCliente AS d&#xA;    INNER JOIN #ClientesModificados AS m&#xA;        ON d.ClienteKey = m.ClienteKey;&#xA;&#xA;    -- 3. Insertar clientes nuevos y nuevas versiones&#xA;    INSERT INTO dim.DimCliente (&#xA;        ClienteID,&#xA;        NombreCompleto,&#xA;        Telefono,&#xA;        Correo,&#xA;        Direccion,&#xA;        Ciudad,&#xA;        Estado,&#xA;        CodigoPostal,&#xA;        FechaInicio,&#xA;        FechaFin,&#xA;        EsActual&#xA;    )&#xA;    SELECT&#xA;        s.ClienteID,&#xA;        s.NombreCompleto,&#xA;        s.Telefono,&#xA;        s.Correo,&#xA;        s.Direccion,&#xA;        s.Ciudad,&#xA;        s.Estado,&#xA;        s.CodigoPostal,&#xA;        COALESCE(m.FechaCambio, @Ahora),&#xA;        NULL,&#xA;        1&#xA;    FROM stg.StgCliente AS s&#xA;    LEFT JOIN #ClientesModificados AS m&#xA;        ON s.ClienteID = m.ClienteID&#xA;    WHERE NOT EXISTS (&#xA;        SELECT 1&#xA;        FROM dim.DimCliente AS d&#xA;        WHERE d.ClienteID = s.ClienteID&#xA;            AND d.EsActual = 1&#xA;    );&#xA;&#xA;    DROP TABLE #ClientesModificados;&#xA;&#xA;    -- 4. Crear miembro desconocido&#xA;    IF NOT EXISTS (&#xA;        SELECT 1&#xA;        FROM dim.DimCliente&#xA;        WHERE ClienteID = -1&#xA;    )&#xA;    BEGIN&#xA;        INSERT INTO dim.DimCliente (&#xA;            ClienteID,&#xA;            NombreCompleto,&#xA;            Correo,&#xA;            FechaInicio,&#xA;            FechaFin,&#xA;            EsActual&#xA;        )&#xA;        VALUES (&#xA;            -1,&#xA;            'Cliente desconocido',&#xA;            'desconocido@sinregistro.invalid',&#xA;            CONVERT(DATETIME2(0), '20160101'),&#xA;            NULL,&#xA;            1&#xA;        );&#xA;    END;&#xA;&#xA;    COMMIT TRANSACTION;&#xA;&#xA;END TRY&#xA;BEGIN CATCH&#xA;&#xA;    IF @@TRANCOUNT &gt; 0&#xA;        ROLLBACK TRANSACTION;&#xA;&#xA;    THROW;&#xA;&#xA;END CATCH;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{5E58D7C6-23DE-4D27-B2D2-59CF928264D7}"
+      DTS:From="Package\SQL_Limpiar_StageCliente"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\DFT_Extraer_Clientes" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{4E965B13-F155-4EC5-9F18-D014C41E4EDE}"
+      DTS:From="Package\DFT_Extraer_Clientes"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\SQL_Procesar_Clientes_SCD2" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="203,42"
+          Id="Package\SQL_Limpiar_StageCliente"
+          TopLeft="85,42" />
+        <NodeLayout
+          Size="151,42"
+          Id="Package\DFT_Extraer_Clientes"
+          TopLeft="105,162" />
+        <NodeLayout
+          Size="218,42"
+          Id="Package\SQL_Procesar_Clientes_SCD2"
+          TopLeft="73,293" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="183.5,84">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,78"
+              Start="0,0"
+              End="0,70.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,70.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="181.25,204">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,89"
+              Start="0,0"
+              End="0,81.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,81.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DFT_Extraer_Clientes">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="163,42"
+          Id="Package\DFT_Extraer_Clientes\DST_StageCliente"
+          TopLeft="136,226" />
+        <NodeLayout
+          Size="141,42"
+          Id="Package\DFT_Extraer_Clientes\SRC_Clientes"
+          TopLeft="149,107" />
+        <EdgeLayout
+          Id="Package\DFT_Extraer_Clientes.Paths[OLE DB Source Output]"
+          TopLeft="218.5,149">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,77"
+              Start="0,0"
+              End="0,69.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,69.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Extraer_Clientes\DST_StageCliente">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Extraer_Clientes\SRC_Clientes">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
