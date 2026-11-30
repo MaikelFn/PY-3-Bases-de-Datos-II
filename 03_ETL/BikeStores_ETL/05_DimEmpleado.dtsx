@@ -1,0 +1,664 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/30/2026 4:36:38 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-386P66Q"
+  DTS:CreatorName="DESKTOP-386P66Q\julia"
+  DTS:Description="Carga y administracion historica de empleados mediante SCD2."
+  DTS:DTSID="{9B611E73-2705-41B4-A314-9550A48A33F8}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="2058"
+  DTS:ObjectName="05_DimEmpleado"
+  DTS:PackageType="5"
+  DTS:ProtectionLevel="0"
+  DTS:VersionBuild="6"
+  DTS:VersionGUID="{AC9C4CEC-AB75-473A-B731-B18BC978A13A}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT_Extraer_Empleados"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{3912EE87-5F38-434C-9C07-63AB4A45FC78}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT_Extraer_Empleados"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT_Extraer_Empleados\DST_StageEmpleado"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="DST_StageEmpleado"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[stg].[StgEmpleado]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">true</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Extraer_Empleados\DST_StageEmpleado.Connections[OleDbConnection]"
+                  connectionManagerID="{34A64E80-210A-4CDC-B83A-91DEF9FA2147}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_Destino_DW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_Extraer_Empleados\DST_StageEmpleado.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Extraer_Empleados\DST_StageEmpleado.Inputs[OLE DB Destination Input].Columns[EmpleadoID]"
+                      cachedDataType="i4"
+                      cachedName="EmpleadoID"
+                      externalMetadataColumnId="Package\DFT_Extraer_Empleados\DST_StageEmpleado.Inputs[OLE DB Destination Input].ExternalColumns[EmpleadoID]"
+                      lineageId="Package\DFT_Extraer_Empleados\SRC_Empleados.Outputs[OLE DB Source Output].Columns[EmpleadoID]" />
+                    <inputColumn
+                      refId="Package\DFT_Extraer_Empleados\DST_StageEmpleado.Inputs[OLE DB Destination Input].Columns[NombreCompleto]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="101"
+                      cachedName="NombreCompleto"
+                      externalMetadataColumnId="Package\DFT_Extraer_Empleados\DST_StageEmpleado.Inputs[OLE DB Destination Input].ExternalColumns[NombreCompleto]"
+                      lineageId="Package\DFT_Extraer_Empleados\SRC_Empleados.Outputs[OLE DB Source Output].Columns[NombreCompleto]" />
+                    <inputColumn
+                      refId="Package\DFT_Extraer_Empleados\DST_StageEmpleado.Inputs[OLE DB Destination Input].Columns[Correo]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="Correo"
+                      externalMetadataColumnId="Package\DFT_Extraer_Empleados\DST_StageEmpleado.Inputs[OLE DB Destination Input].ExternalColumns[Correo]"
+                      lineageId="Package\DFT_Extraer_Empleados\SRC_Empleados.Outputs[OLE DB Source Output].Columns[Correo]" />
+                    <inputColumn
+                      refId="Package\DFT_Extraer_Empleados\DST_StageEmpleado.Inputs[OLE DB Destination Input].Columns[Telefono]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="25"
+                      cachedName="Telefono"
+                      externalMetadataColumnId="Package\DFT_Extraer_Empleados\DST_StageEmpleado.Inputs[OLE DB Destination Input].ExternalColumns[Telefono]"
+                      lineageId="Package\DFT_Extraer_Empleados\SRC_Empleados.Outputs[OLE DB Source Output].Columns[Telefono]" />
+                    <inputColumn
+                      refId="Package\DFT_Extraer_Empleados\DST_StageEmpleado.Inputs[OLE DB Destination Input].Columns[Activo]"
+                      cachedDataType="bool"
+                      cachedName="Activo"
+                      externalMetadataColumnId="Package\DFT_Extraer_Empleados\DST_StageEmpleado.Inputs[OLE DB Destination Input].ExternalColumns[Activo]"
+                      lineageId="Package\DFT_Extraer_Empleados\SRC_Empleados.Outputs[OLE DB Source Output].Columns[Activo]" />
+                    <inputColumn
+                      refId="Package\DFT_Extraer_Empleados\DST_StageEmpleado.Inputs[OLE DB Destination Input].Columns[SucursalID]"
+                      cachedDataType="i4"
+                      cachedName="SucursalID"
+                      externalMetadataColumnId="Package\DFT_Extraer_Empleados\DST_StageEmpleado.Inputs[OLE DB Destination Input].ExternalColumns[SucursalID]"
+                      lineageId="Package\DFT_Extraer_Empleados\SRC_Empleados.Outputs[OLE DB Source Output].Columns[SucursalID]" />
+                    <inputColumn
+                      refId="Package\DFT_Extraer_Empleados\DST_StageEmpleado.Inputs[OLE DB Destination Input].Columns[GerenteID]"
+                      cachedDataType="i4"
+                      cachedName="GerenteID"
+                      externalMetadataColumnId="Package\DFT_Extraer_Empleados\DST_StageEmpleado.Inputs[OLE DB Destination Input].ExternalColumns[GerenteID]"
+                      lineageId="Package\DFT_Extraer_Empleados\SRC_Empleados.Outputs[OLE DB Source Output].Columns[GerenteID]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Extraer_Empleados\DST_StageEmpleado.Inputs[OLE DB Destination Input].ExternalColumns[EmpleadoID]"
+                      dataType="i4"
+                      name="EmpleadoID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Extraer_Empleados\DST_StageEmpleado.Inputs[OLE DB Destination Input].ExternalColumns[NombreCompleto]"
+                      codePage="1252"
+                      dataType="str"
+                      length="101"
+                      name="NombreCompleto" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Extraer_Empleados\DST_StageEmpleado.Inputs[OLE DB Destination Input].ExternalColumns[Correo]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="Correo" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Extraer_Empleados\DST_StageEmpleado.Inputs[OLE DB Destination Input].ExternalColumns[Telefono]"
+                      codePage="1252"
+                      dataType="str"
+                      length="25"
+                      name="Telefono" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Extraer_Empleados\DST_StageEmpleado.Inputs[OLE DB Destination Input].ExternalColumns[Activo]"
+                      dataType="bool"
+                      name="Activo" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Extraer_Empleados\DST_StageEmpleado.Inputs[OLE DB Destination Input].ExternalColumns[SucursalID]"
+                      dataType="i4"
+                      name="SucursalID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Extraer_Empleados\DST_StageEmpleado.Inputs[OLE DB Destination Input].ExternalColumns[GerenteID]"
+                      dataType="i4"
+                      name="GerenteID" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Extraer_Empleados\DST_StageEmpleado.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\DFT_Extraer_Empleados\DST_StageEmpleado.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Empleados\DST_StageEmpleado.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Extraer_Empleados\DST_StageEmpleado.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Empleados\DST_StageEmpleado.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Extraer_Empleados\DST_StageEmpleado.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Extraer_Empleados\SRC_Empleados"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="SRC_Empleados"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT
+    staff_id AS EmpleadoID,
+    CAST(
+        CONCAT(first_name, ' ', last_name)
+        AS VARCHAR(101)
+    ) AS NombreCompleto,
+    email AS Correo,
+    phone AS Telefono,
+    CAST(
+        CASE
+            WHEN active IN (0, 1) THEN active
+            ELSE NULL
+        END AS BIT
+    ) AS Activo,
+    store_id AS SucursalID,
+    manager_id AS GerenteID
+FROM sales.staffs;</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Extraer_Empleados\SRC_Empleados.Connections[OleDbConnection]"
+                  connectionManagerID="{80652E5D-C352-4491-B75E-456B72CAAB4E}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_Origen_BikeStores]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT_Extraer_Empleados\SRC_Empleados.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Empleados\SRC_Empleados.Outputs[OLE DB Source Output].Columns[EmpleadoID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Extraer_Empleados\SRC_Empleados.Outputs[OLE DB Source Output].ExternalColumns[EmpleadoID]"
+                      lineageId="Package\DFT_Extraer_Empleados\SRC_Empleados.Outputs[OLE DB Source Output].Columns[EmpleadoID]"
+                      name="EmpleadoID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Empleados\SRC_Empleados.Outputs[OLE DB Source Output].Columns[NombreCompleto]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Extraer_Empleados\SRC_Empleados.Outputs[OLE DB Source Output].ExternalColumns[NombreCompleto]"
+                      length="101"
+                      lineageId="Package\DFT_Extraer_Empleados\SRC_Empleados.Outputs[OLE DB Source Output].Columns[NombreCompleto]"
+                      name="NombreCompleto"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Empleados\SRC_Empleados.Outputs[OLE DB Source Output].Columns[Correo]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Extraer_Empleados\SRC_Empleados.Outputs[OLE DB Source Output].ExternalColumns[Correo]"
+                      length="255"
+                      lineageId="Package\DFT_Extraer_Empleados\SRC_Empleados.Outputs[OLE DB Source Output].Columns[Correo]"
+                      name="Correo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Empleados\SRC_Empleados.Outputs[OLE DB Source Output].Columns[Telefono]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Extraer_Empleados\SRC_Empleados.Outputs[OLE DB Source Output].ExternalColumns[Telefono]"
+                      length="25"
+                      lineageId="Package\DFT_Extraer_Empleados\SRC_Empleados.Outputs[OLE DB Source Output].Columns[Telefono]"
+                      name="Telefono"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Empleados\SRC_Empleados.Outputs[OLE DB Source Output].Columns[Activo]"
+                      dataType="bool"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Extraer_Empleados\SRC_Empleados.Outputs[OLE DB Source Output].ExternalColumns[Activo]"
+                      lineageId="Package\DFT_Extraer_Empleados\SRC_Empleados.Outputs[OLE DB Source Output].Columns[Activo]"
+                      name="Activo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Empleados\SRC_Empleados.Outputs[OLE DB Source Output].Columns[SucursalID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Extraer_Empleados\SRC_Empleados.Outputs[OLE DB Source Output].ExternalColumns[SucursalID]"
+                      lineageId="Package\DFT_Extraer_Empleados\SRC_Empleados.Outputs[OLE DB Source Output].Columns[SucursalID]"
+                      name="SucursalID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Empleados\SRC_Empleados.Outputs[OLE DB Source Output].Columns[GerenteID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Extraer_Empleados\SRC_Empleados.Outputs[OLE DB Source Output].ExternalColumns[GerenteID]"
+                      lineageId="Package\DFT_Extraer_Empleados\SRC_Empleados.Outputs[OLE DB Source Output].Columns[GerenteID]"
+                      name="GerenteID"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Extraer_Empleados\SRC_Empleados.Outputs[OLE DB Source Output].ExternalColumns[EmpleadoID]"
+                      dataType="i4"
+                      name="EmpleadoID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Extraer_Empleados\SRC_Empleados.Outputs[OLE DB Source Output].ExternalColumns[NombreCompleto]"
+                      codePage="1252"
+                      dataType="str"
+                      length="101"
+                      name="NombreCompleto" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Extraer_Empleados\SRC_Empleados.Outputs[OLE DB Source Output].ExternalColumns[Correo]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="Correo" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Extraer_Empleados\SRC_Empleados.Outputs[OLE DB Source Output].ExternalColumns[Telefono]"
+                      codePage="1252"
+                      dataType="str"
+                      length="25"
+                      name="Telefono" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Extraer_Empleados\SRC_Empleados.Outputs[OLE DB Source Output].ExternalColumns[Activo]"
+                      dataType="bool"
+                      name="Activo" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Extraer_Empleados\SRC_Empleados.Outputs[OLE DB Source Output].ExternalColumns[SucursalID]"
+                      dataType="i4"
+                      name="SucursalID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Extraer_Empleados\SRC_Empleados.Outputs[OLE DB Source Output].ExternalColumns[GerenteID]"
+                      dataType="i4"
+                      name="GerenteID" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT_Extraer_Empleados\SRC_Empleados.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Empleados\SRC_Empleados.Outputs[OLE DB Source Error Output].Columns[EmpleadoID]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Extraer_Empleados\SRC_Empleados.Outputs[OLE DB Source Error Output].Columns[EmpleadoID]"
+                      name="EmpleadoID" />
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Empleados\SRC_Empleados.Outputs[OLE DB Source Error Output].Columns[NombreCompleto]"
+                      codePage="1252"
+                      dataType="str"
+                      length="101"
+                      lineageId="Package\DFT_Extraer_Empleados\SRC_Empleados.Outputs[OLE DB Source Error Output].Columns[NombreCompleto]"
+                      name="NombreCompleto" />
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Empleados\SRC_Empleados.Outputs[OLE DB Source Error Output].Columns[Correo]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\DFT_Extraer_Empleados\SRC_Empleados.Outputs[OLE DB Source Error Output].Columns[Correo]"
+                      name="Correo" />
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Empleados\SRC_Empleados.Outputs[OLE DB Source Error Output].Columns[Telefono]"
+                      codePage="1252"
+                      dataType="str"
+                      length="25"
+                      lineageId="Package\DFT_Extraer_Empleados\SRC_Empleados.Outputs[OLE DB Source Error Output].Columns[Telefono]"
+                      name="Telefono" />
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Empleados\SRC_Empleados.Outputs[OLE DB Source Error Output].Columns[Activo]"
+                      dataType="bool"
+                      lineageId="Package\DFT_Extraer_Empleados\SRC_Empleados.Outputs[OLE DB Source Error Output].Columns[Activo]"
+                      name="Activo" />
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Empleados\SRC_Empleados.Outputs[OLE DB Source Error Output].Columns[SucursalID]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Extraer_Empleados\SRC_Empleados.Outputs[OLE DB Source Error Output].Columns[SucursalID]"
+                      name="SucursalID" />
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Empleados\SRC_Empleados.Outputs[OLE DB Source Error Output].Columns[GerenteID]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Extraer_Empleados\SRC_Empleados.Outputs[OLE DB Source Error Output].Columns[GerenteID]"
+                      name="GerenteID" />
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Empleados\SRC_Empleados.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Extraer_Empleados\SRC_Empleados.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Empleados\SRC_Empleados.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Extraer_Empleados\SRC_Empleados.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT_Extraer_Empleados.Paths[OLE DB Source Output]"
+              endId="Package\DFT_Extraer_Empleados\DST_StageEmpleado.Inputs[OLE DB Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\DFT_Extraer_Empleados\SRC_Empleados.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL_Limpiar_StageEmpleado"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Limpia la tabla intermedia de empleados antes de cada extraccion."
+      DTS:DTSID="{B95E4037-8A59-4A3A-BE2A-26647C22FCA6}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL_Limpiar_StageEmpleado"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{34A64E80-210A-4CDC-B83A-91DEF9FA2147}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE stg.StgEmpleado;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL_Procesar_Empleados_SCD2"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Administra las versiones historicas de empleados mediante SCD2."
+      DTS:DTSID="{3F3DB6C1-C6EC-46E6-A590-DE08879223B0}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL_Procesar_Empleados_SCD2"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{34A64E80-210A-4CDC-B83A-91DEF9FA2147}"
+          SQLTask:SqlStatementSource="SET NOCOUNT ON;&#xA;SET XACT_ABORT ON;&#xA;&#xA;BEGIN TRY&#xA;    BEGIN TRANSACTION;&#xA;&#xA;    DECLARE @Ahora DATETIME2(0) = SYSDATETIME();&#xA;&#xA;    -- 1. Identificar empleados cuyos atributos cambiaron&#xA;    SELECT&#xA;        d.EmpleadoKey,&#xA;        d.EmpleadoID,&#xA;        CASE&#xA;            WHEN @Ahora &lt;= d.FechaInicio&#xA;                THEN DATEADD(SECOND, 1, d.FechaInicio)&#xA;            ELSE @Ahora&#xA;        END AS FechaCambio&#xA;    INTO #EmpleadosModificados&#xA;    FROM dim.DimEmpleado AS d&#xA;    INNER JOIN stg.StgEmpleado AS s&#xA;        ON d.EmpleadoID = s.EmpleadoID&#xA;    WHERE d.EsActual = 1&#xA;        AND EXISTS (&#xA;            SELECT&#xA;                s.NombreCompleto,&#xA;                s.Correo,&#xA;                s.Telefono,&#xA;                s.Activo,&#xA;                s.SucursalID,&#xA;                s.GerenteID&#xA;&#xA;            EXCEPT&#xA;&#xA;            SELECT&#xA;                d.NombreCompleto,&#xA;                d.Correo,&#xA;                d.Telefono,&#xA;                d.Activo,&#xA;                d.SucursalID,&#xA;                d.GerenteID&#xA;        );&#xA;&#xA;    -- 2. Cerrar las versiones anteriores&#xA;    UPDATE d&#xA;    SET&#xA;        d.FechaFin = m.FechaCambio,&#xA;        d.EsActual = 0&#xA;    FROM dim.DimEmpleado AS d&#xA;    INNER JOIN #EmpleadosModificados AS m&#xA;        ON d.EmpleadoKey = m.EmpleadoKey;&#xA;&#xA;    -- 3. Insertar empleados nuevos y nuevas versiones&#xA;    INSERT INTO dim.DimEmpleado (&#xA;        EmpleadoID,&#xA;        NombreCompleto,&#xA;        Correo,&#xA;        Telefono,&#xA;        Activo,&#xA;        SucursalID,&#xA;        GerenteID,&#xA;        FechaInicio,&#xA;        FechaFin,&#xA;        EsActual&#xA;    )&#xA;    SELECT&#xA;        s.EmpleadoID,&#xA;        s.NombreCompleto,&#xA;        s.Correo,&#xA;        s.Telefono,&#xA;        s.Activo,&#xA;        s.SucursalID,&#xA;        s.GerenteID,&#xA;        COALESCE(m.FechaCambio, @Ahora),&#xA;        NULL,&#xA;        1&#xA;    FROM stg.StgEmpleado AS s&#xA;    LEFT JOIN #EmpleadosModificados AS m&#xA;        ON s.EmpleadoID = m.EmpleadoID&#xA;    WHERE NOT EXISTS (&#xA;        SELECT 1&#xA;        FROM dim.DimEmpleado AS d&#xA;        WHERE d.EmpleadoID = s.EmpleadoID&#xA;            AND d.EsActual = 1&#xA;    );&#xA;&#xA;    DROP TABLE #EmpleadosModificados;&#xA;&#xA;    COMMIT TRANSACTION;&#xA;&#xA;END TRY&#xA;BEGIN CATCH&#xA;&#xA;    IF @@TRANCOUNT &gt; 0&#xA;        ROLLBACK TRANSACTION;&#xA;&#xA;    THROW;&#xA;&#xA;END CATCH;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{92DCF666-924F-4A61-B124-7C7B502A55C2}"
+      DTS:From="Package\SQL_Limpiar_StageEmpleado"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\DFT_Extraer_Empleados" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{82B8B28A-A2B0-44AA-8159-54869D42FB16}"
+      DTS:From="Package\DFT_Extraer_Empleados"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\SQL_Procesar_Empleados_SCD2" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="217,42"
+          Id="Package\SQL_Limpiar_StageEmpleado"
+          TopLeft="173,64" />
+        <NodeLayout
+          Size="232,42"
+          Id="Package\SQL_Procesar_Empleados_SCD2"
+          TopLeft="163,271" />
+        <NodeLayout
+          Size="194,42"
+          Id="Package\DFT_Extraer_Empleados"
+          TopLeft="181,158" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="279.75,106">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,52"
+              Start="0,0"
+              End="0,44.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,44.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="278.5,200">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,71"
+              Start="0,0"
+              End="0,63.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,63.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DFT_Extraer_Empleados">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="155,42"
+          Id="Package\DFT_Extraer_Empleados\SRC_Empleados"
+          TopLeft="191,108" />
+        <NodeLayout
+          Size="177,42"
+          Id="Package\DFT_Extraer_Empleados\DST_StageEmpleado"
+          TopLeft="180,209" />
+        <EdgeLayout
+          Id="Package\DFT_Extraer_Empleados.Paths[OLE DB Source Output]"
+          TopLeft="268.5,150">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59"
+              Start="0,0"
+              End="0,51.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,51.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Extraer_Empleados\SRC_Empleados">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Extraer_Empleados\DST_StageEmpleado">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
