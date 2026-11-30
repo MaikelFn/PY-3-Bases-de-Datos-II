@@ -1,0 +1,1402 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/30/2026 11:21:34 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-386P66Q"
+  DTS:CreatorName="DESKTOP-386P66Q\julia"
+  DTS:DTSID="{BCCC5522-5691-4A06-8482-4F4DCFDF1D70}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="2058"
+  DTS:ObjectName="02_DimProducto"
+  DTS:PackageType="5"
+  DTS:ProtectionLevel="0"
+  DTS:VersionBuild="16"
+  DTS:VersionGUID="{78E67944-B062-41E5-9892-CA1543AFB65A}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT_Cargar_DimProducto"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Extrae, transforma y carga productos mediante SCD1."
+      DTS:DTSID="{18353DA9-A860-47FE-9A13-14E988780D25}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT_Cargar_DimProducto"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT_Cargar_DimProducto\CMD_Actualizar_Productos"
+              componentClassID="Microsoft.OLEDBCommand"
+              contactInfo="OLE DB Command;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;2"
+              description="Actualiza los atributos modificados mediante SCD1."
+              name="CMD_Actualizar_Productos"
+              usesDispositions="true"
+              version="2">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE dim.DimProducto
+SET
+    NombreProducto = ?,
+    MarcaID = ?,
+    NombreMarca = ?,
+    CategoriaID = ?,
+    NombreCategoria = ?,
+    AnioModelo = ?,
+    PrecioLista = ?
+WHERE ProductoID = ?;</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Cargar_DimProducto\CMD_Actualizar_Productos.Connections[OleDbConnection]"
+                  connectionManagerID="{34A64E80-210A-4CDC-B83A-91DEF9FA2147}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_Destino_DW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_Cargar_DimProducto\CMD_Actualizar_Productos.Inputs[OLE DB Command Input]"
+                  errorOrTruncationOperation="Command Execution"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Command Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimProducto\CMD_Actualizar_Productos.Inputs[OLE DB Command Input].Columns[NombreProducto]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="NombreProducto"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimProducto\CMD_Actualizar_Productos.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                      lineageId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].Columns[NombreProducto]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimProducto\CMD_Actualizar_Productos.Inputs[OLE DB Command Input].Columns[MarcaID]"
+                      cachedDataType="i4"
+                      cachedName="MarcaID"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimProducto\CMD_Actualizar_Productos.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                      lineageId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].Columns[MarcaID]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimProducto\CMD_Actualizar_Productos.Inputs[OLE DB Command Input].Columns[NombreMarca]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="NombreMarca"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimProducto\CMD_Actualizar_Productos.Inputs[OLE DB Command Input].ExternalColumns[Param_2]"
+                      lineageId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].Columns[NombreMarca]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimProducto\CMD_Actualizar_Productos.Inputs[OLE DB Command Input].Columns[CategoriaID]"
+                      cachedDataType="i4"
+                      cachedName="CategoriaID"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimProducto\CMD_Actualizar_Productos.Inputs[OLE DB Command Input].ExternalColumns[Param_3]"
+                      lineageId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].Columns[CategoriaID]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimProducto\CMD_Actualizar_Productos.Inputs[OLE DB Command Input].Columns[NombreCategoria]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="NombreCategoria"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimProducto\CMD_Actualizar_Productos.Inputs[OLE DB Command Input].ExternalColumns[Param_4]"
+                      lineageId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].Columns[NombreCategoria]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimProducto\CMD_Actualizar_Productos.Inputs[OLE DB Command Input].Columns[AnioModelo]"
+                      cachedDataType="i2"
+                      cachedName="AnioModelo"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimProducto\CMD_Actualizar_Productos.Inputs[OLE DB Command Input].ExternalColumns[Param_5]"
+                      lineageId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].Columns[AnioModelo]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimProducto\CMD_Actualizar_Productos.Inputs[OLE DB Command Input].Columns[PrecioLista]"
+                      cachedDataType="numeric"
+                      cachedName="PrecioLista"
+                      cachedPrecision="10"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimProducto\CMD_Actualizar_Productos.Inputs[OLE DB Command Input].ExternalColumns[Param_6]"
+                      lineageId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].Columns[PrecioLista]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimProducto\CMD_Actualizar_Productos.Inputs[OLE DB Command Input].Columns[ProductoID]"
+                      cachedDataType="i4"
+                      cachedName="ProductoID"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimProducto\CMD_Actualizar_Productos.Inputs[OLE DB Command Input].ExternalColumns[Param_7]"
+                      lineageId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].Columns[ProductoID]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimProducto\CMD_Actualizar_Productos.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="Param_0">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimProducto\CMD_Actualizar_Productos.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                      dataType="i4"
+                      name="Param_1">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimProducto\CMD_Actualizar_Productos.Inputs[OLE DB Command Input].ExternalColumns[Param_2]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="Param_2">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimProducto\CMD_Actualizar_Productos.Inputs[OLE DB Command Input].ExternalColumns[Param_3]"
+                      dataType="i4"
+                      name="Param_3">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimProducto\CMD_Actualizar_Productos.Inputs[OLE DB Command Input].ExternalColumns[Param_4]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="Param_4">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimProducto\CMD_Actualizar_Productos.Inputs[OLE DB Command Input].ExternalColumns[Param_5]"
+                      dataType="i2"
+                      name="Param_5">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimProducto\CMD_Actualizar_Productos.Inputs[OLE DB Command Input].ExternalColumns[Param_6]"
+                      dataType="numeric"
+                      name="Param_6"
+                      precision="10"
+                      scale="2">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimProducto\CMD_Actualizar_Productos.Inputs[OLE DB Command Input].ExternalColumns[Param_7]"
+                      dataType="i4"
+                      name="Param_7">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Cargar_DimProducto\CMD_Actualizar_Productos.Outputs[OLE DB Command Output]"
+                  exclusionGroup="1"
+                  name="OLE DB Command Output"
+                  synchronousInputId="Package\DFT_Cargar_DimProducto\CMD_Actualizar_Productos.Inputs[OLE DB Command Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Cargar_DimProducto\CMD_Actualizar_Productos.Outputs[OLE DB Command Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Command Error Output"
+                  synchronousInputId="Package\DFT_Cargar_DimProducto\CMD_Actualizar_Productos.Inputs[OLE DB Command Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimProducto\CMD_Actualizar_Productos.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Cargar_DimProducto\CMD_Actualizar_Productos.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimProducto\CMD_Actualizar_Productos.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Cargar_DimProducto\CMD_Actualizar_Productos.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Cargar_DimProducto\CS_Detectar_Cambios"
+              componentClassID="Microsoft.ConditionalSplit"
+              contactInfo="Conditional Split;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Identifica productos con atributos modificados."
+              name="CS_Detectar_Cambios"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT_Cargar_DimProducto\CS_Detectar_Cambios.Inputs[Conditional Split Input]"
+                  description="Input to the Conditional Split Transformation"
+                  name="Conditional Split Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimProducto\CS_Detectar_Cambios.Inputs[Conditional Split Input].Columns[NombreProducto]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="NombreProducto"
+                      lineageId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].Columns[NombreProducto]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimProducto\CS_Detectar_Cambios.Inputs[Conditional Split Input].Columns[MarcaID]"
+                      cachedDataType="i4"
+                      cachedName="MarcaID"
+                      lineageId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].Columns[MarcaID]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimProducto\CS_Detectar_Cambios.Inputs[Conditional Split Input].Columns[NombreMarca]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="NombreMarca"
+                      lineageId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].Columns[NombreMarca]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimProducto\CS_Detectar_Cambios.Inputs[Conditional Split Input].Columns[CategoriaID]"
+                      cachedDataType="i4"
+                      cachedName="CategoriaID"
+                      lineageId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].Columns[CategoriaID]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimProducto\CS_Detectar_Cambios.Inputs[Conditional Split Input].Columns[NombreCategoria]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="NombreCategoria"
+                      lineageId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].Columns[NombreCategoria]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimProducto\CS_Detectar_Cambios.Inputs[Conditional Split Input].Columns[AnioModelo]"
+                      cachedDataType="i2"
+                      cachedName="AnioModelo"
+                      lineageId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].Columns[AnioModelo]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimProducto\CS_Detectar_Cambios.Inputs[Conditional Split Input].Columns[PrecioLista]"
+                      cachedDataType="numeric"
+                      cachedName="PrecioLista"
+                      cachedPrecision="10"
+                      cachedScale="2"
+                      lineageId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].Columns[PrecioLista]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimProducto\CS_Detectar_Cambios.Inputs[Conditional Split Input].Columns[DW_NombreProducto]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="DW_NombreProducto"
+                      lineageId="Package\DFT_Cargar_DimProducto\LKP_Producto.Outputs[Lookup Match Output].Columns[DW_NombreProducto]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimProducto\CS_Detectar_Cambios.Inputs[Conditional Split Input].Columns[DW_MarcaID]"
+                      cachedDataType="i4"
+                      cachedName="DW_MarcaID"
+                      lineageId="Package\DFT_Cargar_DimProducto\LKP_Producto.Outputs[Lookup Match Output].Columns[DW_MarcaID]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimProducto\CS_Detectar_Cambios.Inputs[Conditional Split Input].Columns[DW_CategoriaID]"
+                      cachedDataType="i4"
+                      cachedName="DW_CategoriaID"
+                      lineageId="Package\DFT_Cargar_DimProducto\LKP_Producto.Outputs[Lookup Match Output].Columns[DW_CategoriaID]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimProducto\CS_Detectar_Cambios.Inputs[Conditional Split Input].Columns[DW_NombreMarca]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="DW_NombreMarca"
+                      lineageId="Package\DFT_Cargar_DimProducto\LKP_Producto.Outputs[Lookup Match Output].Columns[DW_NombreMarca]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimProducto\CS_Detectar_Cambios.Inputs[Conditional Split Input].Columns[DW_NombreCategoria]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="DW_NombreCategoria"
+                      lineageId="Package\DFT_Cargar_DimProducto\LKP_Producto.Outputs[Lookup Match Output].Columns[DW_NombreCategoria]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimProducto\CS_Detectar_Cambios.Inputs[Conditional Split Input].Columns[DW_AnioModelo]"
+                      cachedDataType="i2"
+                      cachedName="DW_AnioModelo"
+                      lineageId="Package\DFT_Cargar_DimProducto\LKP_Producto.Outputs[Lookup Match Output].Columns[DW_AnioModelo]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimProducto\CS_Detectar_Cambios.Inputs[Conditional Split Input].Columns[DW_PrecioLista]"
+                      cachedDataType="numeric"
+                      cachedName="DW_PrecioLista"
+                      cachedPrecision="10"
+                      cachedScale="2"
+                      lineageId="Package\DFT_Cargar_DimProducto\LKP_Producto.Outputs[Lookup Match Output].Columns[DW_PrecioLista]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Cargar_DimProducto\CS_Detectar_Cambios.Outputs[Productos_Modificados]"
+                  description="Output 4 of the Conditional Split Transformation"
+                  errorOrTruncationOperation="Computation"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Productos_Modificados"
+                  synchronousInputId="Package\DFT_Cargar_DimProducto\CS_Detectar_Cambios.Inputs[Conditional Split Input]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the expression. This expression version uses lineage identifiers instead of column names."
+                      name="Expression">#{Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].Columns[NombreProducto]} != #{Package\DFT_Cargar_DimProducto\LKP_Producto.Outputs[Lookup Match Output].Columns[DW_NombreProducto]} || #{Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].Columns[MarcaID]} != #{Package\DFT_Cargar_DimProducto\LKP_Producto.Outputs[Lookup Match Output].Columns[DW_MarcaID]} || #{Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].Columns[NombreMarca]} != #{Package\DFT_Cargar_DimProducto\LKP_Producto.Outputs[Lookup Match Output].Columns[DW_NombreMarca]} || #{Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].Columns[CategoriaID]} != #{Package\DFT_Cargar_DimProducto\LKP_Producto.Outputs[Lookup Match Output].Columns[DW_CategoriaID]} || #{Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].Columns[NombreCategoria]} != #{Package\DFT_Cargar_DimProducto\LKP_Producto.Outputs[Lookup Match Output].Columns[DW_NombreCategoria]} || #{Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].Columns[AnioModelo]} != #{Package\DFT_Cargar_DimProducto\LKP_Producto.Outputs[Lookup Match Output].Columns[DW_AnioModelo]} || #{Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].Columns[PrecioLista]} != #{Package\DFT_Cargar_DimProducto\LKP_Producto.Outputs[Lookup Match Output].Columns[DW_PrecioLista]}</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the friendly version of the expression. This expression version uses column names."
+                      expressionType="Notify"
+                      name="FriendlyExpression">NombreProducto != DW_NombreProducto || MarcaID != DW_MarcaID || NombreMarca != DW_NombreMarca || CategoriaID != DW_CategoriaID || NombreCategoria != DW_NombreCategoria || AnioModelo != DW_AnioModelo || PrecioLista != DW_PrecioLista</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the position of the condition in the list of conditions that the transformation evaluates. The evaluation order is from the lowest to the highest value."
+                      name="EvaluationOrder">0</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Cargar_DimProducto\CS_Detectar_Cambios.Outputs[Productos_Sin_Cambios]"
+                  description="Default Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  name="Productos_Sin_Cambios"
+                  synchronousInputId="Package\DFT_Cargar_DimProducto\CS_Detectar_Cambios.Inputs[Conditional Split Input]">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Cargar_DimProducto\CS_Detectar_Cambios.Outputs[Conditional Split Error Output]"
+                  description="Error Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Conditional Split Error Output"
+                  synchronousInputId="Package\DFT_Cargar_DimProducto\CS_Detectar_Cambios.Inputs[Conditional Split Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimProducto\CS_Detectar_Cambios.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Cargar_DimProducto\CS_Detectar_Cambios.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimProducto\CS_Detectar_Cambios.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Cargar_DimProducto\CS_Detectar_Cambios.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Cargar_DimProducto\DST_Insertar_Productos"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="Inserta productos nuevos en DimProducto."
+              name="DST_Insertar_Productos"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dim].[DimProducto]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Cargar_DimProducto\DST_Insertar_Productos.Connections[OleDbConnection]"
+                  connectionManagerID="{34A64E80-210A-4CDC-B83A-91DEF9FA2147}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_Destino_DW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_Cargar_DimProducto\DST_Insertar_Productos.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimProducto\DST_Insertar_Productos.Inputs[OLE DB Destination Input].Columns[ProductoID]"
+                      cachedDataType="i4"
+                      cachedName="ProductoID"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimProducto\DST_Insertar_Productos.Inputs[OLE DB Destination Input].ExternalColumns[ProductoID]"
+                      lineageId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].Columns[ProductoID]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimProducto\DST_Insertar_Productos.Inputs[OLE DB Destination Input].Columns[NombreProducto]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="NombreProducto"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimProducto\DST_Insertar_Productos.Inputs[OLE DB Destination Input].ExternalColumns[NombreProducto]"
+                      lineageId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].Columns[NombreProducto]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimProducto\DST_Insertar_Productos.Inputs[OLE DB Destination Input].Columns[MarcaID]"
+                      cachedDataType="i4"
+                      cachedName="MarcaID"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimProducto\DST_Insertar_Productos.Inputs[OLE DB Destination Input].ExternalColumns[MarcaID]"
+                      lineageId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].Columns[MarcaID]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimProducto\DST_Insertar_Productos.Inputs[OLE DB Destination Input].Columns[NombreMarca]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="NombreMarca"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimProducto\DST_Insertar_Productos.Inputs[OLE DB Destination Input].ExternalColumns[NombreMarca]"
+                      lineageId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].Columns[NombreMarca]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimProducto\DST_Insertar_Productos.Inputs[OLE DB Destination Input].Columns[CategoriaID]"
+                      cachedDataType="i4"
+                      cachedName="CategoriaID"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimProducto\DST_Insertar_Productos.Inputs[OLE DB Destination Input].ExternalColumns[CategoriaID]"
+                      lineageId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].Columns[CategoriaID]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimProducto\DST_Insertar_Productos.Inputs[OLE DB Destination Input].Columns[NombreCategoria]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="NombreCategoria"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimProducto\DST_Insertar_Productos.Inputs[OLE DB Destination Input].ExternalColumns[NombreCategoria]"
+                      lineageId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].Columns[NombreCategoria]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimProducto\DST_Insertar_Productos.Inputs[OLE DB Destination Input].Columns[AnioModelo]"
+                      cachedDataType="i2"
+                      cachedName="AnioModelo"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimProducto\DST_Insertar_Productos.Inputs[OLE DB Destination Input].ExternalColumns[AnioModelo]"
+                      lineageId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].Columns[AnioModelo]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimProducto\DST_Insertar_Productos.Inputs[OLE DB Destination Input].Columns[PrecioLista]"
+                      cachedDataType="numeric"
+                      cachedName="PrecioLista"
+                      cachedPrecision="10"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimProducto\DST_Insertar_Productos.Inputs[OLE DB Destination Input].ExternalColumns[PrecioLista]"
+                      lineageId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].Columns[PrecioLista]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimProducto\DST_Insertar_Productos.Inputs[OLE DB Destination Input].ExternalColumns[ProductoKey]"
+                      dataType="i4"
+                      name="ProductoKey" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimProducto\DST_Insertar_Productos.Inputs[OLE DB Destination Input].ExternalColumns[ProductoID]"
+                      dataType="i4"
+                      name="ProductoID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimProducto\DST_Insertar_Productos.Inputs[OLE DB Destination Input].ExternalColumns[NombreProducto]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="NombreProducto" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimProducto\DST_Insertar_Productos.Inputs[OLE DB Destination Input].ExternalColumns[MarcaID]"
+                      dataType="i4"
+                      name="MarcaID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimProducto\DST_Insertar_Productos.Inputs[OLE DB Destination Input].ExternalColumns[NombreMarca]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="NombreMarca" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimProducto\DST_Insertar_Productos.Inputs[OLE DB Destination Input].ExternalColumns[CategoriaID]"
+                      dataType="i4"
+                      name="CategoriaID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimProducto\DST_Insertar_Productos.Inputs[OLE DB Destination Input].ExternalColumns[NombreCategoria]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="NombreCategoria" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimProducto\DST_Insertar_Productos.Inputs[OLE DB Destination Input].ExternalColumns[AnioModelo]"
+                      dataType="i2"
+                      name="AnioModelo" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimProducto\DST_Insertar_Productos.Inputs[OLE DB Destination Input].ExternalColumns[PrecioLista]"
+                      dataType="numeric"
+                      name="PrecioLista"
+                      precision="10"
+                      scale="2" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Cargar_DimProducto\DST_Insertar_Productos.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\DFT_Cargar_DimProducto\DST_Insertar_Productos.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimProducto\DST_Insertar_Productos.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Cargar_DimProducto\DST_Insertar_Productos.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimProducto\DST_Insertar_Productos.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Cargar_DimProducto\DST_Insertar_Productos.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Cargar_DimProducto\LKP_Producto"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Identifica productos nuevos y existentes."
+              name="LKP_Producto"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dim].[DimProducto]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dim].[DimProducto]) [refTable]
+where [refTable].[ProductoID] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="ProductoKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="ProductoID" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="NombreProducto" dataType="DT_STR" length="255" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="MarcaID" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="NombreMarca" dataType="DT_STR" length="255" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="CategoriaID" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="NombreCategoria" dataType="DT_STR" length="255" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="AnioModelo" dataType="DT_I2" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="PrecioLista" dataType="DT_NUMERIC" length="0" precision="10" scale="2" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].Columns[ProductoID]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Cargar_DimProducto\LKP_Producto.Connections[OleDbConnection]"
+                  connectionManagerID="{34A64E80-210A-4CDC-B83A-91DEF9FA2147}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_Destino_DW]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_Cargar_DimProducto\LKP_Producto.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimProducto\LKP_Producto.Inputs[Lookup Input].Columns[ProductoID]"
+                      cachedDataType="i4"
+                      cachedName="ProductoID"
+                      lineageId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].Columns[ProductoID]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">ProductoID</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Cargar_DimProducto\LKP_Producto.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\DFT_Cargar_DimProducto\LKP_Producto.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimProducto\LKP_Producto.Outputs[Lookup Match Output].Columns[DW_NombreProducto]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Copy Column"
+                      length="255"
+                      lineageId="Package\DFT_Cargar_DimProducto\LKP_Producto.Outputs[Lookup Match Output].Columns[DW_NombreProducto]"
+                      name="DW_NombreProducto"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">NombreProducto</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimProducto\LKP_Producto.Outputs[Lookup Match Output].Columns[DW_MarcaID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\DFT_Cargar_DimProducto\LKP_Producto.Outputs[Lookup Match Output].Columns[DW_MarcaID]"
+                      name="DW_MarcaID"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">MarcaID</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimProducto\LKP_Producto.Outputs[Lookup Match Output].Columns[DW_CategoriaID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\DFT_Cargar_DimProducto\LKP_Producto.Outputs[Lookup Match Output].Columns[DW_CategoriaID]"
+                      name="DW_CategoriaID"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">CategoriaID</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimProducto\LKP_Producto.Outputs[Lookup Match Output].Columns[DW_NombreMarca]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Copy Column"
+                      length="255"
+                      lineageId="Package\DFT_Cargar_DimProducto\LKP_Producto.Outputs[Lookup Match Output].Columns[DW_NombreMarca]"
+                      name="DW_NombreMarca"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">NombreMarca</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimProducto\LKP_Producto.Outputs[Lookup Match Output].Columns[DW_NombreCategoria]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Copy Column"
+                      length="255"
+                      lineageId="Package\DFT_Cargar_DimProducto\LKP_Producto.Outputs[Lookup Match Output].Columns[DW_NombreCategoria]"
+                      name="DW_NombreCategoria"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">NombreCategoria</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimProducto\LKP_Producto.Outputs[Lookup Match Output].Columns[DW_AnioModelo]"
+                      dataType="i2"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\DFT_Cargar_DimProducto\LKP_Producto.Outputs[Lookup Match Output].Columns[DW_AnioModelo]"
+                      name="DW_AnioModelo"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">AnioModelo</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimProducto\LKP_Producto.Outputs[Lookup Match Output].Columns[DW_PrecioLista]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\DFT_Cargar_DimProducto\LKP_Producto.Outputs[Lookup Match Output].Columns[DW_PrecioLista]"
+                      name="DW_PrecioLista"
+                      precision="10"
+                      scale="2"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">PrecioLista</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Cargar_DimProducto\LKP_Producto.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\DFT_Cargar_DimProducto\LKP_Producto.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Cargar_DimProducto\LKP_Producto.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\DFT_Cargar_DimProducto\LKP_Producto.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimProducto\LKP_Producto.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Cargar_DimProducto\LKP_Producto.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimProducto\LKP_Producto.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Cargar_DimProducto\LKP_Producto.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Cargar_DimProducto\SRC_Productos"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="SRC_Productos"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT
+    p.product_id AS ProductoID,
+    p.product_name AS NombreProducto,
+    b.brand_id AS MarcaID,
+    b.brand_name AS NombreMarca,
+    c.category_id AS CategoriaID,
+    c.category_name AS NombreCategoria,
+    p.model_year AS AnioModelo,
+    p.list_price AS PrecioLista
+FROM production.products AS p
+INNER JOIN production.brands AS b
+    ON p.brand_id = b.brand_id
+INNER JOIN production.categories AS c
+    ON p.category_id = c.category_id;</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Cargar_DimProducto\SRC_Productos.Connections[OleDbConnection]"
+                  connectionManagerID="{80652E5D-C352-4491-B75E-456B72CAAB4E}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_Origen_BikeStores]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].Columns[ProductoID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].ExternalColumns[ProductoID]"
+                      lineageId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].Columns[ProductoID]"
+                      name="ProductoID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].Columns[NombreProducto]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].ExternalColumns[NombreProducto]"
+                      length="255"
+                      lineageId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].Columns[NombreProducto]"
+                      name="NombreProducto"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].Columns[MarcaID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].ExternalColumns[MarcaID]"
+                      lineageId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].Columns[MarcaID]"
+                      name="MarcaID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].Columns[NombreMarca]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].ExternalColumns[NombreMarca]"
+                      length="255"
+                      lineageId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].Columns[NombreMarca]"
+                      name="NombreMarca"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].Columns[CategoriaID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].ExternalColumns[CategoriaID]"
+                      lineageId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].Columns[CategoriaID]"
+                      name="CategoriaID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].Columns[NombreCategoria]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].ExternalColumns[NombreCategoria]"
+                      length="255"
+                      lineageId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].Columns[NombreCategoria]"
+                      name="NombreCategoria"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].Columns[AnioModelo]"
+                      dataType="i2"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].ExternalColumns[AnioModelo]"
+                      lineageId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].Columns[AnioModelo]"
+                      name="AnioModelo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].Columns[PrecioLista]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].ExternalColumns[PrecioLista]"
+                      lineageId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].Columns[PrecioLista]"
+                      name="PrecioLista"
+                      precision="10"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].ExternalColumns[ProductoID]"
+                      dataType="i4"
+                      name="ProductoID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].ExternalColumns[NombreProducto]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="NombreProducto" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].ExternalColumns[MarcaID]"
+                      dataType="i4"
+                      name="MarcaID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].ExternalColumns[NombreMarca]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="NombreMarca" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].ExternalColumns[CategoriaID]"
+                      dataType="i4"
+                      name="CategoriaID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].ExternalColumns[NombreCategoria]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="NombreCategoria" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].ExternalColumns[AnioModelo]"
+                      dataType="i2"
+                      name="AnioModelo" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output].ExternalColumns[PrecioLista]"
+                      dataType="numeric"
+                      name="PrecioLista"
+                      precision="10"
+                      scale="2" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Error Output].Columns[ProductoID]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Error Output].Columns[ProductoID]"
+                      name="ProductoID" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Error Output].Columns[NombreProducto]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Error Output].Columns[NombreProducto]"
+                      name="NombreProducto" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Error Output].Columns[MarcaID]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Error Output].Columns[MarcaID]"
+                      name="MarcaID" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Error Output].Columns[NombreMarca]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Error Output].Columns[NombreMarca]"
+                      name="NombreMarca" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Error Output].Columns[CategoriaID]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Error Output].Columns[CategoriaID]"
+                      name="CategoriaID" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Error Output].Columns[NombreCategoria]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Error Output].Columns[NombreCategoria]"
+                      name="NombreCategoria" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Error Output].Columns[AnioModelo]"
+                      dataType="i2"
+                      lineageId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Error Output].Columns[AnioModelo]"
+                      name="AnioModelo" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Error Output].Columns[PrecioLista]"
+                      dataType="numeric"
+                      lineageId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Error Output].Columns[PrecioLista]"
+                      name="PrecioLista"
+                      precision="10"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT_Cargar_DimProducto.Paths[Lookup Match Output]"
+              endId="Package\DFT_Cargar_DimProducto\CS_Detectar_Cambios.Inputs[Conditional Split Input]"
+              name="Lookup Match Output"
+              startId="Package\DFT_Cargar_DimProducto\LKP_Producto.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\DFT_Cargar_DimProducto.Paths[Lookup No Match Output]"
+              endId="Package\DFT_Cargar_DimProducto\DST_Insertar_Productos.Inputs[OLE DB Destination Input]"
+              name="Lookup No Match Output"
+              startId="Package\DFT_Cargar_DimProducto\LKP_Producto.Outputs[Lookup No Match Output]" />
+            <path
+              refId="Package\DFT_Cargar_DimProducto.Paths[OLE DB Source Output]"
+              endId="Package\DFT_Cargar_DimProducto\LKP_Producto.Inputs[Lookup Input]"
+              name="OLE DB Source Output"
+              startId="Package\DFT_Cargar_DimProducto\SRC_Productos.Outputs[OLE DB Source Output]" />
+            <path
+              refId="Package\DFT_Cargar_DimProducto.Paths[Productos_Modificados]"
+              endId="Package\DFT_Cargar_DimProducto\CMD_Actualizar_Productos.Inputs[OLE DB Command Input]"
+              name="Productos_Modificados"
+              startId="Package\DFT_Cargar_DimProducto\CS_Detectar_Cambios.Outputs[Productos_Modificados]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="201,42"
+          Id="Package\DFT_Cargar_DimProducto"
+          TopLeft="66,34" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DFT_Cargar_DimProducto">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="150,42"
+          Id="Package\DFT_Cargar_DimProducto\SRC_Productos"
+          TopLeft="289.5,10.5" />
+        <NodeLayout
+          Size="144,42"
+          Id="Package\DFT_Cargar_DimProducto\LKP_Producto"
+          TopLeft="296.833333333333,118.833333333333" />
+        <EdgeLayout
+          Id="Package\DFT_Cargar_DimProducto.Paths[OLE DB Source Output]"
+          TopLeft="366.666666666667,52.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,66.3333333333333"
+              Start="0,0"
+              End="0,58.8333333333333">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,58.8333333333333" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="194,42"
+          Id="Package\DFT_Cargar_DimProducto\DST_Insertar_Productos"
+          TopLeft="66.6666666666667,224.166666666667" />
+        <EdgeLayout
+          Id="Package\DFT_Cargar_DimProducto.Paths[Lookup No Match Output]"
+          TopLeft="346.166666666667,160.833333333333">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-182.5,63.3333333333334"
+              Start="0,0"
+              End="-182.5,55.8333333333334">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,21.7509157509158" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,21.7509157509158"
+                    Point2="0,25.7509157509158"
+                    Point3="-4,25.7509157509158" />
+                  <mssgle:LineSegment
+                    End="-178.5,25.7509157509158" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-178.5,25.7509157509158"
+                    Point2="-182.5,25.7509157509158"
+                    Point3="-182.5,29.7509157509158" />
+                  <mssgle:LineSegment
+                    End="-182.5,55.8333333333334" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-147.05638671875,30.7509157509158,111.6127734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="183,42"
+          Id="Package\DFT_Cargar_DimProducto\CS_Detectar_Cambios"
+          TopLeft="473.333333333333,227.5" />
+        <EdgeLayout
+          Id="Package\DFT_Cargar_DimProducto.Paths[Lookup Match Output]"
+          TopLeft="391.5,160.833333333333">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="173.333333333333,66.6666666666667"
+              Start="0,0"
+              End="173.333333333333,59.1666666666667">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,23.1062271062271" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,23.1062271062271"
+                    Point2="0,27.1062271062271"
+                    Point3="4,27.1062271062271" />
+                  <mssgle:LineSegment
+                    End="169.333333333333,27.1062271062271" />
+                  <mssgle:CubicBezierSegment
+                    Point1="169.333333333333,27.1062271062271"
+                    Point2="173.333333333333,27.1062271062271"
+                    Point3="173.333333333333,31.1062271062271" />
+                  <mssgle:LineSegment
+                    End="173.333333333333,59.1666666666667" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="38.4752799479166,32.1062271062271,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="204,42"
+          Id="Package\DFT_Cargar_DimProducto\CMD_Actualizar_Productos"
+          TopLeft="462,314" />
+        <EdgeLayout
+          Id="Package\DFT_Cargar_DimProducto.Paths[Productos_Modificados]"
+          TopLeft="564.416666666667,269.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,44.5"
+              Start="0,0"
+              End="0,37">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,37" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-50.867578125,12.9443359375,101.73515625,11.111328125"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Cargar_DimProducto\SRC_Productos">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Cargar_DimProducto\LKP_Producto">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dim].[DimProducto]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Cargar_DimProducto\DST_Insertar_Productos">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
