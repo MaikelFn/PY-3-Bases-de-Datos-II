@@ -1,0 +1,41 @@
+# Visual Studio
+.vs/
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+
+# Archivos compilados
+*.ispac
+*.asdatabase
+
+# SQL Server
+*.mdf
+*.ldf
+*.ndf
+*.bak
+*.trn
+
+# Configuraciones privadas
+.env
+.env.*
+!.env.example
+*.local
+secrets.json
+
+# Archivos temporales
+*.tmp
+*.log
+*.cache
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# Power BI
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
+
+# Scripts de terceros
+01_BaseDatosOrigen/02_CrearTablas.sql
+01_BaseDatosOrigen/03_CargarDatos.sql
