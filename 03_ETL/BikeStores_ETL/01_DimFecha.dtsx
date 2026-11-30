@@ -1,0 +1,59 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/29/2026 8:43:54 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-386P66Q"
+  DTS:CreatorName="DESKTOP-386P66Q\julia"
+  DTS:DTSID="{314E455D-FC98-47FA-A0EB-F9EDE786431E}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="2058"
+  DTS:ObjectName="01_DimFecha"
+  DTS:PackageType="5"
+  DTS:ProtectionLevel="0"
+  DTS:VersionBuild="10"
+  DTS:VersionGUID="{B2315DAF-944B-42D5-8CD0-FBE33B1A1405}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Cargar_DimFecha"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Genera y actualiza el calendario del Data Warehouse."
+      DTS:DTSID="{D43DA2AA-6941-4E24-80B8-54684E77E733}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Cargar_DimFecha"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{34A64E80-210A-4CDC-B83A-91DEF9FA2147}"
+          SQLTask:SqlStatementSource="-- Generacion del calendario dimensional&#xA;&#xA;SET NOCOUNT ON;&#xA;SET LANGUAGE Spanish;&#xA;SET DATEFIRST 1;&#xA;&#xA;DECLARE @FechaInicio DATE = '20160101';&#xA;&#xA;DECLARE @FechaFin DATE =&#xA;    DATEFROMPARTS(YEAR(GETDATE()) + 1, 12, 31);&#xA;&#xA;DECLARE @FechaActual DATE = @FechaInicio;&#xA;DECLARE @FechaKey INT;&#xA;&#xA;WHILE @FechaActual &lt;= @FechaFin&#xA;BEGIN&#xA;    SET @FechaKey = CONVERT(&#xA;        INT,&#xA;        CONVERT(CHAR(8), @FechaActual, 112)&#xA;    );&#xA;&#xA;    IF NOT EXISTS (&#xA;        SELECT 1&#xA;        FROM dim.DimFecha&#xA;        WHERE FechaKey = @FechaKey&#xA;    )&#xA;    BEGIN&#xA;        INSERT INTO dim.DimFecha (&#xA;            FechaKey,&#xA;            Fecha,&#xA;            Dia,&#xA;            DiaSemana,&#xA;            NombreDia,&#xA;            Mes,&#xA;            NombreMes,&#xA;            Trimestre,&#xA;            Semestre,&#xA;            Anio,&#xA;            EsFinSemana&#xA;        )&#xA;        VALUES (&#xA;            @FechaKey,&#xA;            @FechaActual,&#xA;            DAY(@FechaActual),&#xA;            DATEPART(WEEKDAY, @FechaActual),&#xA;            DATENAME(WEEKDAY, @FechaActual),&#xA;            MONTH(@FechaActual),&#xA;            DATENAME(MONTH, @FechaActual),&#xA;            DATEPART(QUARTER, @FechaActual),&#xA;            CASE&#xA;                WHEN MONTH(@FechaActual) &lt;= 6 THEN 1&#xA;                ELSE 2&#xA;            END,&#xA;            YEAR(@FechaActual),&#xA;            CASE&#xA;                WHEN DATEPART(WEEKDAY, @FechaActual) IN (6, 7)&#xA;                    THEN 1&#xA;                ELSE 0&#xA;            END&#xA;        );&#xA;    END;&#xA;&#xA;    SET @FechaActual = DATEADD(DAY, 1, @FechaActual);&#xA;END;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="162,42"
+          Id="Package\Cargar_DimFecha"
+          TopLeft="233,46" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
