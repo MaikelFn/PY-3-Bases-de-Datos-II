@@ -1,0 +1,1458 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/30/2026 1:45:59 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-386P66Q"
+  DTS:CreatorName="DESKTOP-386P66Q\julia"
+  DTS:DTSID="{7FFCAB4A-089B-4027-A4E4-11D656FC68D5}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="2058"
+  DTS:ObjectName="03_"
+  DTS:PackageType="5"
+  DTS:ProtectionLevel="0"
+  DTS:VersionBuild="11"
+  DTS:VersionGUID="{5AFAD525-5852-4B03-B60D-CF5C3B9B69EF}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT_Cargar_DimSucursal"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Extrae, transforma y carga sucursales mediante SCD1."
+      DTS:DTSID="{B5E5E7F3-75A4-4221-A77F-A4A4596E74F0}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT_Cargar_DimSucursal"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT_Cargar_DimSucursal\CMD_Actualizar_Sucursales"
+              componentClassID="Microsoft.OLEDBCommand"
+              contactInfo="OLE DB Command;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;2"
+              description="Actualiza los atributos modificados mediante SCD1."
+              name="CMD_Actualizar_Sucursales"
+              usesDispositions="true"
+              version="2">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE dim.DimSucursal
+SET
+    NombreSucursal = ?,
+    Telefono = ?,
+    Correo = ?,
+    Direccion = ?,
+    Ciudad = ?,
+    Estado = ?,
+    CodigoPostal = ?
+WHERE SucursalID = ?;</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Cargar_DimSucursal\CMD_Actualizar_Sucursales.Connections[OleDbConnection]"
+                  connectionManagerID="{34A64E80-210A-4CDC-B83A-91DEF9FA2147}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_Destino_DW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_Cargar_DimSucursal\CMD_Actualizar_Sucursales.Inputs[OLE DB Command Input]"
+                  errorOrTruncationOperation="Command Execution"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Command Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\CMD_Actualizar_Sucursales.Inputs[OLE DB Command Input].Columns[NombreSucursal]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="NombreSucursal"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimSucursal\CMD_Actualizar_Sucursales.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                      lineageId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].Columns[NombreSucursal]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\CMD_Actualizar_Sucursales.Inputs[OLE DB Command Input].Columns[Telefono]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="25"
+                      cachedName="Telefono"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimSucursal\CMD_Actualizar_Sucursales.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                      lineageId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].Columns[Telefono]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\CMD_Actualizar_Sucursales.Inputs[OLE DB Command Input].Columns[Correo]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="Correo"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimSucursal\CMD_Actualizar_Sucursales.Inputs[OLE DB Command Input].ExternalColumns[Param_2]"
+                      lineageId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].Columns[Correo]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\CMD_Actualizar_Sucursales.Inputs[OLE DB Command Input].Columns[Direccion]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="Direccion"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimSucursal\CMD_Actualizar_Sucursales.Inputs[OLE DB Command Input].ExternalColumns[Param_3]"
+                      lineageId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].Columns[Direccion]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\CMD_Actualizar_Sucursales.Inputs[OLE DB Command Input].Columns[Ciudad]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="Ciudad"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimSucursal\CMD_Actualizar_Sucursales.Inputs[OLE DB Command Input].ExternalColumns[Param_4]"
+                      lineageId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].Columns[Ciudad]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\CMD_Actualizar_Sucursales.Inputs[OLE DB Command Input].Columns[Estado]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="Estado"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimSucursal\CMD_Actualizar_Sucursales.Inputs[OLE DB Command Input].ExternalColumns[Param_5]"
+                      lineageId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].Columns[Estado]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\CMD_Actualizar_Sucursales.Inputs[OLE DB Command Input].Columns[CodigoPostal]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="5"
+                      cachedName="CodigoPostal"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimSucursal\CMD_Actualizar_Sucursales.Inputs[OLE DB Command Input].ExternalColumns[Param_6]"
+                      lineageId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].Columns[CodigoPostal]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\CMD_Actualizar_Sucursales.Inputs[OLE DB Command Input].Columns[SucursalID]"
+                      cachedDataType="i4"
+                      cachedName="SucursalID"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimSucursal\CMD_Actualizar_Sucursales.Inputs[OLE DB Command Input].ExternalColumns[Param_7]"
+                      lineageId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].Columns[SucursalID]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimSucursal\CMD_Actualizar_Sucursales.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="Param_0">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimSucursal\CMD_Actualizar_Sucursales.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                      codePage="1252"
+                      dataType="str"
+                      length="25"
+                      name="Param_1">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimSucursal\CMD_Actualizar_Sucursales.Inputs[OLE DB Command Input].ExternalColumns[Param_2]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="Param_2">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimSucursal\CMD_Actualizar_Sucursales.Inputs[OLE DB Command Input].ExternalColumns[Param_3]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="Param_3">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimSucursal\CMD_Actualizar_Sucursales.Inputs[OLE DB Command Input].ExternalColumns[Param_4]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="Param_4">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimSucursal\CMD_Actualizar_Sucursales.Inputs[OLE DB Command Input].ExternalColumns[Param_5]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="Param_5">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimSucursal\CMD_Actualizar_Sucursales.Inputs[OLE DB Command Input].ExternalColumns[Param_6]"
+                      codePage="1252"
+                      dataType="str"
+                      length="5"
+                      name="Param_6">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimSucursal\CMD_Actualizar_Sucursales.Inputs[OLE DB Command Input].ExternalColumns[Param_7]"
+                      dataType="i4"
+                      name="Param_7">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Cargar_DimSucursal\CMD_Actualizar_Sucursales.Outputs[OLE DB Command Output]"
+                  exclusionGroup="1"
+                  name="OLE DB Command Output"
+                  synchronousInputId="Package\DFT_Cargar_DimSucursal\CMD_Actualizar_Sucursales.Inputs[OLE DB Command Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Cargar_DimSucursal\CMD_Actualizar_Sucursales.Outputs[OLE DB Command Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Command Error Output"
+                  synchronousInputId="Package\DFT_Cargar_DimSucursal\CMD_Actualizar_Sucursales.Inputs[OLE DB Command Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\CMD_Actualizar_Sucursales.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Cargar_DimSucursal\CMD_Actualizar_Sucursales.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\CMD_Actualizar_Sucursales.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Cargar_DimSucursal\CMD_Actualizar_Sucursales.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Cargar_DimSucursal\CS_Detectar_Cambios"
+              componentClassID="Microsoft.ConditionalSplit"
+              contactInfo="Conditional Split;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Detecta cambios en sucursales considerando valores NULL"
+              name="CS_Detectar_Cambios"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT_Cargar_DimSucursal\CS_Detectar_Cambios.Inputs[Conditional Split Input]"
+                  description="Input to the Conditional Split Transformation"
+                  name="Conditional Split Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\CS_Detectar_Cambios.Inputs[Conditional Split Input].Columns[NombreSucursal]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="NombreSucursal"
+                      lineageId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].Columns[NombreSucursal]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\CS_Detectar_Cambios.Inputs[Conditional Split Input].Columns[Telefono]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="25"
+                      cachedName="Telefono"
+                      lineageId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].Columns[Telefono]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\CS_Detectar_Cambios.Inputs[Conditional Split Input].Columns[Correo]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="Correo"
+                      lineageId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].Columns[Correo]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\CS_Detectar_Cambios.Inputs[Conditional Split Input].Columns[Direccion]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="Direccion"
+                      lineageId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].Columns[Direccion]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\CS_Detectar_Cambios.Inputs[Conditional Split Input].Columns[Ciudad]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="Ciudad"
+                      lineageId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].Columns[Ciudad]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\CS_Detectar_Cambios.Inputs[Conditional Split Input].Columns[Estado]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="Estado"
+                      lineageId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].Columns[Estado]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\CS_Detectar_Cambios.Inputs[Conditional Split Input].Columns[CodigoPostal]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="5"
+                      cachedName="CodigoPostal"
+                      lineageId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].Columns[CodigoPostal]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\CS_Detectar_Cambios.Inputs[Conditional Split Input].Columns[DW_NombreSucursal]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="DW_NombreSucursal"
+                      lineageId="Package\DFT_Cargar_DimSucursal\LKP_Sucursal.Outputs[Lookup Match Output].Columns[DW_NombreSucursal]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\CS_Detectar_Cambios.Inputs[Conditional Split Input].Columns[DW_Telefono]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="25"
+                      cachedName="DW_Telefono"
+                      lineageId="Package\DFT_Cargar_DimSucursal\LKP_Sucursal.Outputs[Lookup Match Output].Columns[DW_Telefono]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\CS_Detectar_Cambios.Inputs[Conditional Split Input].Columns[DW_Correo]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="DW_Correo"
+                      lineageId="Package\DFT_Cargar_DimSucursal\LKP_Sucursal.Outputs[Lookup Match Output].Columns[DW_Correo]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\CS_Detectar_Cambios.Inputs[Conditional Split Input].Columns[DW_Direccion]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="DW_Direccion"
+                      lineageId="Package\DFT_Cargar_DimSucursal\LKP_Sucursal.Outputs[Lookup Match Output].Columns[DW_Direccion]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\CS_Detectar_Cambios.Inputs[Conditional Split Input].Columns[DW_Ciudad]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="DW_Ciudad"
+                      lineageId="Package\DFT_Cargar_DimSucursal\LKP_Sucursal.Outputs[Lookup Match Output].Columns[DW_Ciudad]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\CS_Detectar_Cambios.Inputs[Conditional Split Input].Columns[DW_Estado]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="DW_Estado"
+                      lineageId="Package\DFT_Cargar_DimSucursal\LKP_Sucursal.Outputs[Lookup Match Output].Columns[DW_Estado]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\CS_Detectar_Cambios.Inputs[Conditional Split Input].Columns[DW_CodigoPostal]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="5"
+                      cachedName="DW_CodigoPostal"
+                      lineageId="Package\DFT_Cargar_DimSucursal\LKP_Sucursal.Outputs[Lookup Match Output].Columns[DW_CodigoPostal]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Cargar_DimSucursal\CS_Detectar_Cambios.Outputs[Sucursales_Modificadas]"
+                  description="Output 1 of the Conditional Split Transformation"
+                  errorOrTruncationOperation="Computation"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Sucursales_Modificadas"
+                  synchronousInputId="Package\DFT_Cargar_DimSucursal\CS_Detectar_Cambios.Inputs[Conditional Split Input]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the expression. This expression version uses lineage identifiers instead of column names."
+                      name="Expression">#{Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].Columns[NombreSucursal]} != #{Package\DFT_Cargar_DimSucursal\LKP_Sucursal.Outputs[Lookup Match Output].Columns[DW_NombreSucursal]} || ([ISNULL](#{Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].Columns[Telefono]}) != [ISNULL](#{Package\DFT_Cargar_DimSucursal\LKP_Sucursal.Outputs[Lookup Match Output].Columns[DW_Telefono]})) || ([REPLACENULL](#{Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].Columns[Telefono]},"") != [REPLACENULL](#{Package\DFT_Cargar_DimSucursal\LKP_Sucursal.Outputs[Lookup Match Output].Columns[DW_Telefono]},"")) || ([ISNULL](#{Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].Columns[Correo]}) != [ISNULL](#{Package\DFT_Cargar_DimSucursal\LKP_Sucursal.Outputs[Lookup Match Output].Columns[DW_Correo]})) || ([REPLACENULL](#{Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].Columns[Correo]},"") != [REPLACENULL](#{Package\DFT_Cargar_DimSucursal\LKP_Sucursal.Outputs[Lookup Match Output].Columns[DW_Correo]},"")) || ([ISNULL](#{Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].Columns[Direccion]}) != [ISNULL](#{Package\DFT_Cargar_DimSucursal\LKP_Sucursal.Outputs[Lookup Match Output].Columns[DW_Direccion]})) || ([REPLACENULL](#{Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].Columns[Direccion]},"") != [REPLACENULL](#{Package\DFT_Cargar_DimSucursal\LKP_Sucursal.Outputs[Lookup Match Output].Columns[DW_Direccion]},"")) || ([ISNULL](#{Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].Columns[Ciudad]}) != [ISNULL](#{Package\DFT_Cargar_DimSucursal\LKP_Sucursal.Outputs[Lookup Match Output].Columns[DW_Ciudad]})) || ([REPLACENULL](#{Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].Columns[Ciudad]},"") != [REPLACENULL](#{Package\DFT_Cargar_DimSucursal\LKP_Sucursal.Outputs[Lookup Match Output].Columns[DW_Ciudad]},"")) || ([ISNULL](#{Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].Columns[Estado]}) != [ISNULL](#{Package\DFT_Cargar_DimSucursal\LKP_Sucursal.Outputs[Lookup Match Output].Columns[DW_Estado]})) || ([REPLACENULL](#{Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].Columns[Estado]},"") != [REPLACENULL](#{Package\DFT_Cargar_DimSucursal\LKP_Sucursal.Outputs[Lookup Match Output].Columns[DW_Estado]},"")) || ([ISNULL](#{Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].Columns[CodigoPostal]}) != [ISNULL](#{Package\DFT_Cargar_DimSucursal\LKP_Sucursal.Outputs[Lookup Match Output].Columns[DW_CodigoPostal]})) || ([REPLACENULL](#{Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].Columns[CodigoPostal]},"") != [REPLACENULL](#{Package\DFT_Cargar_DimSucursal\LKP_Sucursal.Outputs[Lookup Match Output].Columns[DW_CodigoPostal]},""))</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the friendly version of the expression. This expression version uses column names."
+                      expressionType="Notify"
+                      name="FriendlyExpression">NombreSucursal != DW_NombreSucursal || (ISNULL(Telefono) != ISNULL(DW_Telefono)) || (REPLACENULL(Telefono,"") != REPLACENULL(DW_Telefono,"")) || (ISNULL(Correo) != ISNULL(DW_Correo)) || (REPLACENULL(Correo,"") != REPLACENULL(DW_Correo,"")) || (ISNULL(Direccion) != ISNULL(DW_Direccion)) || (REPLACENULL(Direccion,"") != REPLACENULL(DW_Direccion,"")) || (ISNULL(Ciudad) != ISNULL(DW_Ciudad)) || (REPLACENULL(Ciudad,"") != REPLACENULL(DW_Ciudad,"")) || (ISNULL(Estado) != ISNULL(DW_Estado)) || (REPLACENULL(Estado,"") != REPLACENULL(DW_Estado,"")) || (ISNULL(CodigoPostal) != ISNULL(DW_CodigoPostal)) || (REPLACENULL(CodigoPostal,"") != REPLACENULL(DW_CodigoPostal,""))</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the position of the condition in the list of conditions that the transformation evaluates. The evaluation order is from the lowest to the highest value."
+                      name="EvaluationOrder">0</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Cargar_DimSucursal\CS_Detectar_Cambios.Outputs[Sucursales_Sin_Cambios]"
+                  description="Default Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  name="Sucursales_Sin_Cambios"
+                  synchronousInputId="Package\DFT_Cargar_DimSucursal\CS_Detectar_Cambios.Inputs[Conditional Split Input]">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Cargar_DimSucursal\CS_Detectar_Cambios.Outputs[Conditional Split Error Output]"
+                  description="Error Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Conditional Split Error Output"
+                  synchronousInputId="Package\DFT_Cargar_DimSucursal\CS_Detectar_Cambios.Inputs[Conditional Split Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\CS_Detectar_Cambios.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Cargar_DimSucursal\CS_Detectar_Cambios.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\CS_Detectar_Cambios.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Cargar_DimSucursal\CS_Detectar_Cambios.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Cargar_DimSucursal\DST_Insertar_Sucursales"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="Inserta sucursales nuevas en DimSucursal."
+              name="DST_Insertar_Sucursales"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dim].[DimSucursal]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">true</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Cargar_DimSucursal\DST_Insertar_Sucursales.Connections[OleDbConnection]"
+                  connectionManagerID="{34A64E80-210A-4CDC-B83A-91DEF9FA2147}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_Destino_DW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_Cargar_DimSucursal\DST_Insertar_Sucursales.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\DST_Insertar_Sucursales.Inputs[OLE DB Destination Input].Columns[SucursalID]"
+                      cachedDataType="i4"
+                      cachedName="SucursalID"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimSucursal\DST_Insertar_Sucursales.Inputs[OLE DB Destination Input].ExternalColumns[SucursalID]"
+                      lineageId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].Columns[SucursalID]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\DST_Insertar_Sucursales.Inputs[OLE DB Destination Input].Columns[NombreSucursal]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="NombreSucursal"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimSucursal\DST_Insertar_Sucursales.Inputs[OLE DB Destination Input].ExternalColumns[NombreSucursal]"
+                      lineageId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].Columns[NombreSucursal]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\DST_Insertar_Sucursales.Inputs[OLE DB Destination Input].Columns[Telefono]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="25"
+                      cachedName="Telefono"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimSucursal\DST_Insertar_Sucursales.Inputs[OLE DB Destination Input].ExternalColumns[Telefono]"
+                      lineageId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].Columns[Telefono]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\DST_Insertar_Sucursales.Inputs[OLE DB Destination Input].Columns[Correo]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="Correo"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimSucursal\DST_Insertar_Sucursales.Inputs[OLE DB Destination Input].ExternalColumns[Correo]"
+                      lineageId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].Columns[Correo]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\DST_Insertar_Sucursales.Inputs[OLE DB Destination Input].Columns[Direccion]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="Direccion"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimSucursal\DST_Insertar_Sucursales.Inputs[OLE DB Destination Input].ExternalColumns[Direccion]"
+                      lineageId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].Columns[Direccion]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\DST_Insertar_Sucursales.Inputs[OLE DB Destination Input].Columns[Ciudad]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="Ciudad"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimSucursal\DST_Insertar_Sucursales.Inputs[OLE DB Destination Input].ExternalColumns[Ciudad]"
+                      lineageId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].Columns[Ciudad]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\DST_Insertar_Sucursales.Inputs[OLE DB Destination Input].Columns[Estado]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="Estado"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimSucursal\DST_Insertar_Sucursales.Inputs[OLE DB Destination Input].ExternalColumns[Estado]"
+                      lineageId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].Columns[Estado]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\DST_Insertar_Sucursales.Inputs[OLE DB Destination Input].Columns[CodigoPostal]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="5"
+                      cachedName="CodigoPostal"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimSucursal\DST_Insertar_Sucursales.Inputs[OLE DB Destination Input].ExternalColumns[CodigoPostal]"
+                      lineageId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].Columns[CodigoPostal]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimSucursal\DST_Insertar_Sucursales.Inputs[OLE DB Destination Input].ExternalColumns[SucursalKey]"
+                      dataType="i4"
+                      name="SucursalKey" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimSucursal\DST_Insertar_Sucursales.Inputs[OLE DB Destination Input].ExternalColumns[SucursalID]"
+                      dataType="i4"
+                      name="SucursalID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimSucursal\DST_Insertar_Sucursales.Inputs[OLE DB Destination Input].ExternalColumns[NombreSucursal]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="NombreSucursal" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimSucursal\DST_Insertar_Sucursales.Inputs[OLE DB Destination Input].ExternalColumns[Telefono]"
+                      codePage="1252"
+                      dataType="str"
+                      length="25"
+                      name="Telefono" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimSucursal\DST_Insertar_Sucursales.Inputs[OLE DB Destination Input].ExternalColumns[Correo]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="Correo" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimSucursal\DST_Insertar_Sucursales.Inputs[OLE DB Destination Input].ExternalColumns[Direccion]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="Direccion" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimSucursal\DST_Insertar_Sucursales.Inputs[OLE DB Destination Input].ExternalColumns[Ciudad]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="Ciudad" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimSucursal\DST_Insertar_Sucursales.Inputs[OLE DB Destination Input].ExternalColumns[Estado]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="Estado" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimSucursal\DST_Insertar_Sucursales.Inputs[OLE DB Destination Input].ExternalColumns[CodigoPostal]"
+                      codePage="1252"
+                      dataType="str"
+                      length="5"
+                      name="CodigoPostal" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Cargar_DimSucursal\DST_Insertar_Sucursales.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\DFT_Cargar_DimSucursal\DST_Insertar_Sucursales.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\DST_Insertar_Sucursales.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Cargar_DimSucursal\DST_Insertar_Sucursales.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\DST_Insertar_Sucursales.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Cargar_DimSucursal\DST_Insertar_Sucursales.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Cargar_DimSucursal\LKP_Sucursal"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Identifica sucursales nuevas y existentes."
+              name="LKP_Sucursal"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dim].[DimSucursal]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dim].[DimSucursal]) [refTable]
+where [refTable].[SucursalID] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="SucursalKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="SucursalID" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="NombreSucursal" dataType="DT_STR" length="255" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="Telefono" dataType="DT_STR" length="25" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="Correo" dataType="DT_STR" length="255" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="Direccion" dataType="DT_STR" length="255" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="Ciudad" dataType="DT_STR" length="255" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="Estado" dataType="DT_STR" length="10" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="CodigoPostal" dataType="DT_STR" length="5" precision="0" scale="0" codePage="1252"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].Columns[SucursalID]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Cargar_DimSucursal\LKP_Sucursal.Connections[OleDbConnection]"
+                  connectionManagerID="{34A64E80-210A-4CDC-B83A-91DEF9FA2147}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_Destino_DW]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_Cargar_DimSucursal\LKP_Sucursal.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\LKP_Sucursal.Inputs[Lookup Input].Columns[SucursalID]"
+                      cachedDataType="i4"
+                      cachedName="SucursalID"
+                      lineageId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].Columns[SucursalID]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">SucursalID</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Cargar_DimSucursal\LKP_Sucursal.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\DFT_Cargar_DimSucursal\LKP_Sucursal.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\LKP_Sucursal.Outputs[Lookup Match Output].Columns[DW_NombreSucursal]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Copy Column"
+                      length="255"
+                      lineageId="Package\DFT_Cargar_DimSucursal\LKP_Sucursal.Outputs[Lookup Match Output].Columns[DW_NombreSucursal]"
+                      name="DW_NombreSucursal"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">NombreSucursal</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\LKP_Sucursal.Outputs[Lookup Match Output].Columns[DW_Telefono]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Copy Column"
+                      length="25"
+                      lineageId="Package\DFT_Cargar_DimSucursal\LKP_Sucursal.Outputs[Lookup Match Output].Columns[DW_Telefono]"
+                      name="DW_Telefono"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">Telefono</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\LKP_Sucursal.Outputs[Lookup Match Output].Columns[DW_Correo]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Copy Column"
+                      length="255"
+                      lineageId="Package\DFT_Cargar_DimSucursal\LKP_Sucursal.Outputs[Lookup Match Output].Columns[DW_Correo]"
+                      name="DW_Correo"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">Correo</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\LKP_Sucursal.Outputs[Lookup Match Output].Columns[DW_Direccion]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Copy Column"
+                      length="255"
+                      lineageId="Package\DFT_Cargar_DimSucursal\LKP_Sucursal.Outputs[Lookup Match Output].Columns[DW_Direccion]"
+                      name="DW_Direccion"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">Direccion</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\LKP_Sucursal.Outputs[Lookup Match Output].Columns[DW_Ciudad]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Copy Column"
+                      length="255"
+                      lineageId="Package\DFT_Cargar_DimSucursal\LKP_Sucursal.Outputs[Lookup Match Output].Columns[DW_Ciudad]"
+                      name="DW_Ciudad"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">Ciudad</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\LKP_Sucursal.Outputs[Lookup Match Output].Columns[DW_Estado]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Copy Column"
+                      length="10"
+                      lineageId="Package\DFT_Cargar_DimSucursal\LKP_Sucursal.Outputs[Lookup Match Output].Columns[DW_Estado]"
+                      name="DW_Estado"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">Estado</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\LKP_Sucursal.Outputs[Lookup Match Output].Columns[DW_CodigoPostal]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Copy Column"
+                      length="5"
+                      lineageId="Package\DFT_Cargar_DimSucursal\LKP_Sucursal.Outputs[Lookup Match Output].Columns[DW_CodigoPostal]"
+                      name="DW_CodigoPostal"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">CodigoPostal</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Cargar_DimSucursal\LKP_Sucursal.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\DFT_Cargar_DimSucursal\LKP_Sucursal.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Cargar_DimSucursal\LKP_Sucursal.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\DFT_Cargar_DimSucursal\LKP_Sucursal.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\LKP_Sucursal.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Cargar_DimSucursal\LKP_Sucursal.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\LKP_Sucursal.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Cargar_DimSucursal\LKP_Sucursal.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="SRC_Sucursales"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT
+    store_id AS SucursalID,
+    store_name AS NombreSucursal,
+    phone AS Telefono,
+    email AS Correo,
+    street AS Direccion,
+    city AS Ciudad,
+    state AS Estado,
+    zip_code AS CodigoPostal
+FROM sales.stores;</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Connections[OleDbConnection]"
+                  connectionManagerID="{80652E5D-C352-4491-B75E-456B72CAAB4E}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_Origen_BikeStores]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].Columns[SucursalID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].ExternalColumns[SucursalID]"
+                      lineageId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].Columns[SucursalID]"
+                      name="SucursalID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].Columns[NombreSucursal]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].ExternalColumns[NombreSucursal]"
+                      length="255"
+                      lineageId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].Columns[NombreSucursal]"
+                      name="NombreSucursal"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].Columns[Telefono]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].ExternalColumns[Telefono]"
+                      length="25"
+                      lineageId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].Columns[Telefono]"
+                      name="Telefono"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].Columns[Correo]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].ExternalColumns[Correo]"
+                      length="255"
+                      lineageId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].Columns[Correo]"
+                      name="Correo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].Columns[Direccion]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].ExternalColumns[Direccion]"
+                      length="255"
+                      lineageId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].Columns[Direccion]"
+                      name="Direccion"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].Columns[Ciudad]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].ExternalColumns[Ciudad]"
+                      length="255"
+                      lineageId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].Columns[Ciudad]"
+                      name="Ciudad"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].Columns[Estado]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].ExternalColumns[Estado]"
+                      length="10"
+                      lineageId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].Columns[Estado]"
+                      name="Estado"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].Columns[CodigoPostal]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].ExternalColumns[CodigoPostal]"
+                      length="5"
+                      lineageId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].Columns[CodigoPostal]"
+                      name="CodigoPostal"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].ExternalColumns[SucursalID]"
+                      dataType="i4"
+                      name="SucursalID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].ExternalColumns[NombreSucursal]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="NombreSucursal" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].ExternalColumns[Telefono]"
+                      codePage="1252"
+                      dataType="str"
+                      length="25"
+                      name="Telefono" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].ExternalColumns[Correo]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="Correo" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].ExternalColumns[Direccion]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="Direccion" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].ExternalColumns[Ciudad]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="Ciudad" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].ExternalColumns[Estado]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="Estado" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output].ExternalColumns[CodigoPostal]"
+                      codePage="1252"
+                      dataType="str"
+                      length="5"
+                      name="CodigoPostal" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Error Output].Columns[SucursalID]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Error Output].Columns[SucursalID]"
+                      name="SucursalID" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Error Output].Columns[NombreSucursal]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Error Output].Columns[NombreSucursal]"
+                      name="NombreSucursal" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Error Output].Columns[Telefono]"
+                      codePage="1252"
+                      dataType="str"
+                      length="25"
+                      lineageId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Error Output].Columns[Telefono]"
+                      name="Telefono" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Error Output].Columns[Correo]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Error Output].Columns[Correo]"
+                      name="Correo" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Error Output].Columns[Direccion]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Error Output].Columns[Direccion]"
+                      name="Direccion" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Error Output].Columns[Ciudad]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Error Output].Columns[Ciudad]"
+                      name="Ciudad" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Error Output].Columns[Estado]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      lineageId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Error Output].Columns[Estado]"
+                      name="Estado" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Error Output].Columns[CodigoPostal]"
+                      codePage="1252"
+                      dataType="str"
+                      length="5"
+                      lineageId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Error Output].Columns[CodigoPostal]"
+                      name="CodigoPostal" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT_Cargar_DimSucursal.Paths[Lookup Match Output]"
+              endId="Package\DFT_Cargar_DimSucursal\CS_Detectar_Cambios.Inputs[Conditional Split Input]"
+              name="Lookup Match Output"
+              startId="Package\DFT_Cargar_DimSucursal\LKP_Sucursal.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\DFT_Cargar_DimSucursal.Paths[Lookup No Match Output]"
+              endId="Package\DFT_Cargar_DimSucursal\DST_Insertar_Sucursales.Inputs[OLE DB Destination Input]"
+              name="Lookup No Match Output"
+              startId="Package\DFT_Cargar_DimSucursal\LKP_Sucursal.Outputs[Lookup No Match Output]" />
+            <path
+              refId="Package\DFT_Cargar_DimSucursal.Paths[OLE DB Source Output]"
+              endId="Package\DFT_Cargar_DimSucursal\LKP_Sucursal.Inputs[Lookup Input]"
+              name="OLE DB Source Output"
+              startId="Package\DFT_Cargar_DimSucursal\SRC_Sucursales.Outputs[OLE DB Source Output]" />
+            <path
+              refId="Package\DFT_Cargar_DimSucursal.Paths[Sucursales_Modificadas]"
+              endId="Package\DFT_Cargar_DimSucursal\CMD_Actualizar_Sucursales.Inputs[OLE DB Command Input]"
+              name="Sucursales_Modificadas"
+              startId="Package\DFT_Cargar_DimSucursal\CS_Detectar_Cambios.Outputs[Sucursales_Modificadas]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="151,42"
+          Id="Package\DFT_Cargar_DimSucursal"
+          TopLeft="92,36" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DFT_Cargar_DimSucursal">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="154,42"
+          Id="Package\DFT_Cargar_DimSucursal\SRC_Sucursales"
+          TopLeft="299,27" />
+        <NodeLayout
+          Size="142,42"
+          Id="Package\DFT_Cargar_DimSucursal\LKP_Sucursal"
+          TopLeft="311,134" />
+        <EdgeLayout
+          Id="Package\DFT_Cargar_DimSucursal.Paths[OLE DB Source Output]"
+          TopLeft="379,69">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,65"
+              Start="0,0"
+              End="0,57.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,57.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="197,42"
+          Id="Package\DFT_Cargar_DimSucursal\DST_Insertar_Sucursales"
+          TopLeft="113,257" />
+        <EdgeLayout
+          Id="Package\DFT_Cargar_DimSucursal.Paths[Lookup No Match Output]"
+          TopLeft="382,176">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-170.5,81"
+              Start="0,0"
+              End="-170.5,73.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,36.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,36.5"
+                    Point2="0,40.5"
+                    Point3="-4,40.5" />
+                  <mssgle:LineSegment
+                    End="-166.5,40.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-166.5,40.5"
+                    Point2="-170.5,40.5"
+                    Point3="-170.5,44.5" />
+                  <mssgle:LineSegment
+                    End="-170.5,73.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-141.05638671875,45.5,111.6127734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="183,42"
+          Id="Package\DFT_Cargar_DimSucursal\CS_Detectar_Cambios"
+          TopLeft="447,266" />
+        <EdgeLayout
+          Id="Package\DFT_Cargar_DimSucursal.Paths[Lookup Match Output]"
+          TopLeft="404.333333333333,176">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="134.166666666667,90"
+              Start="0,0"
+              End="134.166666666667,82.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,32.6016713091922" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,32.6016713091922"
+                    Point2="0,36.6016713091922"
+                    Point3="4,36.6016713091922" />
+                  <mssgle:LineSegment
+                    End="130.166666666667,36.6016713091922" />
+                  <mssgle:CubicBezierSegment
+                    Point1="130.166666666667,36.6016713091922"
+                    Point2="134.166666666667,36.6016713091922"
+                    Point3="134.166666666667,40.6016713091922" />
+                  <mssgle:LineSegment
+                    End="134.166666666667,82.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="18.8919466145833,41.6016713091922,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="208,42"
+          Id="Package\DFT_Cargar_DimSucursal\CMD_Actualizar_Sucursales"
+          TopLeft="433,365" />
+        <EdgeLayout
+          Id="Package\DFT_Cargar_DimSucursal.Paths[Sucursales_Modificadas]"
+          TopLeft="537.75,308">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,57"
+              Start="0,0"
+              End="0,49.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,49.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-52.5432421875,19.1943359375,105.086484375,11.111328125"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Cargar_DimSucursal\SRC_Sucursales">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Cargar_DimSucursal\LKP_Sucursal">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dim].[DimSucursal]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Cargar_DimSucursal\DST_Insertar_Sucursales">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
