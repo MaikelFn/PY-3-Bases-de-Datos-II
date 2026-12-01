@@ -1,0 +1,793 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/30/2026 10:27:40 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-386P66Q"
+  DTS:CreatorName="DESKTOP-386P66Q\julia"
+  DTS:Description="Extraccion y carga transaccional de hechos de ventas con resolucion de claves dimensionales."
+  DTS:DTSID="{C6FC779C-4FA0-421B-8D86-06EF8308EE33}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="2058"
+  DTS:ObjectName="07_FactVentas"
+  DTS:PackageType="5"
+  DTS:ProtectionLevel="0"
+  DTS:VersionBuild="9"
+  DTS:VersionGUID="{3CF7930F-9AB4-47F8-9FBE-0C2053B30EB9}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT_Extraer_Ventas"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{D7399FD7-0128-451F-BDD6-2B480F470CB7}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT_Extraer_Ventas"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT_Extraer_Ventas\DST_StageVentas"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="DST_StageVentas"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[stg].[StgVentas]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">true</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Extraer_Ventas\DST_StageVentas.Connections[OleDbConnection]"
+                  connectionManagerID="{34A64E80-210A-4CDC-B83A-91DEF9FA2147}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_Destino_DW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_Extraer_Ventas\DST_StageVentas.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Extraer_Ventas\DST_StageVentas.Inputs[OLE DB Destination Input].Columns[OrdenID]"
+                      cachedDataType="i4"
+                      cachedName="OrdenID"
+                      externalMetadataColumnId="Package\DFT_Extraer_Ventas\DST_StageVentas.Inputs[OLE DB Destination Input].ExternalColumns[OrdenID]"
+                      lineageId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Output].Columns[OrdenID]" />
+                    <inputColumn
+                      refId="Package\DFT_Extraer_Ventas\DST_StageVentas.Inputs[OLE DB Destination Input].Columns[ItemID]"
+                      cachedDataType="i4"
+                      cachedName="ItemID"
+                      externalMetadataColumnId="Package\DFT_Extraer_Ventas\DST_StageVentas.Inputs[OLE DB Destination Input].ExternalColumns[ItemID]"
+                      lineageId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Output].Columns[ItemID]" />
+                    <inputColumn
+                      refId="Package\DFT_Extraer_Ventas\DST_StageVentas.Inputs[OLE DB Destination Input].Columns[ProductoID]"
+                      cachedDataType="i4"
+                      cachedName="ProductoID"
+                      externalMetadataColumnId="Package\DFT_Extraer_Ventas\DST_StageVentas.Inputs[OLE DB Destination Input].ExternalColumns[ProductoID]"
+                      lineageId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Output].Columns[ProductoID]" />
+                    <inputColumn
+                      refId="Package\DFT_Extraer_Ventas\DST_StageVentas.Inputs[OLE DB Destination Input].Columns[ClienteID]"
+                      cachedDataType="i4"
+                      cachedName="ClienteID"
+                      externalMetadataColumnId="Package\DFT_Extraer_Ventas\DST_StageVentas.Inputs[OLE DB Destination Input].ExternalColumns[ClienteID]"
+                      lineageId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Output].Columns[ClienteID]" />
+                    <inputColumn
+                      refId="Package\DFT_Extraer_Ventas\DST_StageVentas.Inputs[OLE DB Destination Input].Columns[EmpleadoID]"
+                      cachedDataType="i4"
+                      cachedName="EmpleadoID"
+                      externalMetadataColumnId="Package\DFT_Extraer_Ventas\DST_StageVentas.Inputs[OLE DB Destination Input].ExternalColumns[EmpleadoID]"
+                      lineageId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Output].Columns[EmpleadoID]" />
+                    <inputColumn
+                      refId="Package\DFT_Extraer_Ventas\DST_StageVentas.Inputs[OLE DB Destination Input].Columns[SucursalID]"
+                      cachedDataType="i4"
+                      cachedName="SucursalID"
+                      externalMetadataColumnId="Package\DFT_Extraer_Ventas\DST_StageVentas.Inputs[OLE DB Destination Input].ExternalColumns[SucursalID]"
+                      lineageId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Output].Columns[SucursalID]" />
+                    <inputColumn
+                      refId="Package\DFT_Extraer_Ventas\DST_StageVentas.Inputs[OLE DB Destination Input].Columns[FechaOrden]"
+                      cachedDataType="dbDate"
+                      cachedName="FechaOrden"
+                      externalMetadataColumnId="Package\DFT_Extraer_Ventas\DST_StageVentas.Inputs[OLE DB Destination Input].ExternalColumns[FechaOrden]"
+                      lineageId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Output].Columns[FechaOrden]" />
+                    <inputColumn
+                      refId="Package\DFT_Extraer_Ventas\DST_StageVentas.Inputs[OLE DB Destination Input].Columns[FechaRequerida]"
+                      cachedDataType="dbDate"
+                      cachedName="FechaRequerida"
+                      externalMetadataColumnId="Package\DFT_Extraer_Ventas\DST_StageVentas.Inputs[OLE DB Destination Input].ExternalColumns[FechaRequerida]"
+                      lineageId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Output].Columns[FechaRequerida]" />
+                    <inputColumn
+                      refId="Package\DFT_Extraer_Ventas\DST_StageVentas.Inputs[OLE DB Destination Input].Columns[FechaEnvio]"
+                      cachedDataType="dbDate"
+                      cachedName="FechaEnvio"
+                      externalMetadataColumnId="Package\DFT_Extraer_Ventas\DST_StageVentas.Inputs[OLE DB Destination Input].ExternalColumns[FechaEnvio]"
+                      lineageId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Output].Columns[FechaEnvio]" />
+                    <inputColumn
+                      refId="Package\DFT_Extraer_Ventas\DST_StageVentas.Inputs[OLE DB Destination Input].Columns[Cantidad]"
+                      cachedDataType="i4"
+                      cachedName="Cantidad"
+                      externalMetadataColumnId="Package\DFT_Extraer_Ventas\DST_StageVentas.Inputs[OLE DB Destination Input].ExternalColumns[Cantidad]"
+                      lineageId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Output].Columns[Cantidad]" />
+                    <inputColumn
+                      refId="Package\DFT_Extraer_Ventas\DST_StageVentas.Inputs[OLE DB Destination Input].Columns[PrecioUnitario]"
+                      cachedDataType="numeric"
+                      cachedName="PrecioUnitario"
+                      cachedPrecision="10"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\DFT_Extraer_Ventas\DST_StageVentas.Inputs[OLE DB Destination Input].ExternalColumns[PrecioUnitario]"
+                      lineageId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Output].Columns[PrecioUnitario]" />
+                    <inputColumn
+                      refId="Package\DFT_Extraer_Ventas\DST_StageVentas.Inputs[OLE DB Destination Input].Columns[PorcentajeDescuento]"
+                      cachedDataType="numeric"
+                      cachedName="PorcentajeDescuento"
+                      cachedPrecision="4"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\DFT_Extraer_Ventas\DST_StageVentas.Inputs[OLE DB Destination Input].ExternalColumns[PorcentajeDescuento]"
+                      lineageId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Output].Columns[PorcentajeDescuento]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Extraer_Ventas\DST_StageVentas.Inputs[OLE DB Destination Input].ExternalColumns[OrdenID]"
+                      dataType="i4"
+                      name="OrdenID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Extraer_Ventas\DST_StageVentas.Inputs[OLE DB Destination Input].ExternalColumns[ItemID]"
+                      dataType="i4"
+                      name="ItemID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Extraer_Ventas\DST_StageVentas.Inputs[OLE DB Destination Input].ExternalColumns[ProductoID]"
+                      dataType="i4"
+                      name="ProductoID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Extraer_Ventas\DST_StageVentas.Inputs[OLE DB Destination Input].ExternalColumns[ClienteID]"
+                      dataType="i4"
+                      name="ClienteID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Extraer_Ventas\DST_StageVentas.Inputs[OLE DB Destination Input].ExternalColumns[EmpleadoID]"
+                      dataType="i4"
+                      name="EmpleadoID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Extraer_Ventas\DST_StageVentas.Inputs[OLE DB Destination Input].ExternalColumns[SucursalID]"
+                      dataType="i4"
+                      name="SucursalID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Extraer_Ventas\DST_StageVentas.Inputs[OLE DB Destination Input].ExternalColumns[FechaOrden]"
+                      dataType="dbDate"
+                      name="FechaOrden" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Extraer_Ventas\DST_StageVentas.Inputs[OLE DB Destination Input].ExternalColumns[FechaRequerida]"
+                      dataType="dbDate"
+                      name="FechaRequerida" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Extraer_Ventas\DST_StageVentas.Inputs[OLE DB Destination Input].ExternalColumns[FechaEnvio]"
+                      dataType="dbDate"
+                      name="FechaEnvio" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Extraer_Ventas\DST_StageVentas.Inputs[OLE DB Destination Input].ExternalColumns[Cantidad]"
+                      dataType="i4"
+                      name="Cantidad" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Extraer_Ventas\DST_StageVentas.Inputs[OLE DB Destination Input].ExternalColumns[PrecioUnitario]"
+                      dataType="numeric"
+                      name="PrecioUnitario"
+                      precision="10"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Extraer_Ventas\DST_StageVentas.Inputs[OLE DB Destination Input].ExternalColumns[PorcentajeDescuento]"
+                      dataType="numeric"
+                      name="PorcentajeDescuento"
+                      precision="4"
+                      scale="2" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Extraer_Ventas\DST_StageVentas.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\DFT_Extraer_Ventas\DST_StageVentas.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Ventas\DST_StageVentas.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Extraer_Ventas\DST_StageVentas.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Ventas\DST_StageVentas.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Extraer_Ventas\DST_StageVentas.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Extraer_Ventas\SRC_Ventas"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="SRC_Ventas"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT
+    o.order_id AS OrdenID,
+    oi.item_id AS ItemID,
+    oi.product_id AS ProductoID,
+    o.customer_id AS ClienteID,
+    o.staff_id AS EmpleadoID,
+    o.store_id AS SucursalID,
+    o.order_date AS FechaOrden,
+    o.required_date AS FechaRequerida,
+    o.shipped_date AS FechaEnvio,
+    oi.quantity AS Cantidad,
+    oi.list_price AS PrecioUnitario,
+    oi.discount AS PorcentajeDescuento
+FROM sales.orders AS o
+INNER JOIN sales.order_items AS oi
+    ON o.order_id = oi.order_id;</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Extraer_Ventas\SRC_Ventas.Connections[OleDbConnection]"
+                  connectionManagerID="{80652E5D-C352-4491-B75E-456B72CAAB4E}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_Origen_BikeStores]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Output].Columns[OrdenID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Output].ExternalColumns[OrdenID]"
+                      lineageId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Output].Columns[OrdenID]"
+                      name="OrdenID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Output].Columns[ItemID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Output].ExternalColumns[ItemID]"
+                      lineageId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Output].Columns[ItemID]"
+                      name="ItemID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Output].Columns[ProductoID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Output].ExternalColumns[ProductoID]"
+                      lineageId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Output].Columns[ProductoID]"
+                      name="ProductoID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Output].Columns[ClienteID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Output].ExternalColumns[ClienteID]"
+                      lineageId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Output].Columns[ClienteID]"
+                      name="ClienteID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Output].Columns[EmpleadoID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Output].ExternalColumns[EmpleadoID]"
+                      lineageId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Output].Columns[EmpleadoID]"
+                      name="EmpleadoID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Output].Columns[SucursalID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Output].ExternalColumns[SucursalID]"
+                      lineageId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Output].Columns[SucursalID]"
+                      name="SucursalID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Output].Columns[FechaOrden]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Output].ExternalColumns[FechaOrden]"
+                      lineageId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Output].Columns[FechaOrden]"
+                      name="FechaOrden"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Output].Columns[FechaRequerida]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Output].ExternalColumns[FechaRequerida]"
+                      lineageId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Output].Columns[FechaRequerida]"
+                      name="FechaRequerida"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Output].Columns[FechaEnvio]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Output].ExternalColumns[FechaEnvio]"
+                      lineageId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Output].Columns[FechaEnvio]"
+                      name="FechaEnvio"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Output].Columns[Cantidad]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Output].ExternalColumns[Cantidad]"
+                      lineageId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Output].Columns[Cantidad]"
+                      name="Cantidad"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Output].Columns[PrecioUnitario]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Output].ExternalColumns[PrecioUnitario]"
+                      lineageId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Output].Columns[PrecioUnitario]"
+                      name="PrecioUnitario"
+                      precision="10"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Output].Columns[PorcentajeDescuento]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Output].ExternalColumns[PorcentajeDescuento]"
+                      lineageId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Output].Columns[PorcentajeDescuento]"
+                      name="PorcentajeDescuento"
+                      precision="4"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Output].ExternalColumns[OrdenID]"
+                      dataType="i4"
+                      name="OrdenID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Output].ExternalColumns[ItemID]"
+                      dataType="i4"
+                      name="ItemID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Output].ExternalColumns[ProductoID]"
+                      dataType="i4"
+                      name="ProductoID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Output].ExternalColumns[ClienteID]"
+                      dataType="i4"
+                      name="ClienteID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Output].ExternalColumns[EmpleadoID]"
+                      dataType="i4"
+                      name="EmpleadoID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Output].ExternalColumns[SucursalID]"
+                      dataType="i4"
+                      name="SucursalID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Output].ExternalColumns[FechaOrden]"
+                      dataType="dbDate"
+                      name="FechaOrden" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Output].ExternalColumns[FechaRequerida]"
+                      dataType="dbDate"
+                      name="FechaRequerida" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Output].ExternalColumns[FechaEnvio]"
+                      dataType="dbDate"
+                      name="FechaEnvio" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Output].ExternalColumns[Cantidad]"
+                      dataType="i4"
+                      name="Cantidad" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Output].ExternalColumns[PrecioUnitario]"
+                      dataType="numeric"
+                      name="PrecioUnitario"
+                      precision="10"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Output].ExternalColumns[PorcentajeDescuento]"
+                      dataType="numeric"
+                      name="PorcentajeDescuento"
+                      precision="4"
+                      scale="2" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Error Output].Columns[OrdenID]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Error Output].Columns[OrdenID]"
+                      name="OrdenID" />
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Error Output].Columns[ItemID]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Error Output].Columns[ItemID]"
+                      name="ItemID" />
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Error Output].Columns[ProductoID]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Error Output].Columns[ProductoID]"
+                      name="ProductoID" />
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Error Output].Columns[ClienteID]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Error Output].Columns[ClienteID]"
+                      name="ClienteID" />
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Error Output].Columns[EmpleadoID]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Error Output].Columns[EmpleadoID]"
+                      name="EmpleadoID" />
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Error Output].Columns[SucursalID]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Error Output].Columns[SucursalID]"
+                      name="SucursalID" />
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Error Output].Columns[FechaOrden]"
+                      dataType="dbDate"
+                      lineageId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Error Output].Columns[FechaOrden]"
+                      name="FechaOrden" />
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Error Output].Columns[FechaRequerida]"
+                      dataType="dbDate"
+                      lineageId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Error Output].Columns[FechaRequerida]"
+                      name="FechaRequerida" />
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Error Output].Columns[FechaEnvio]"
+                      dataType="dbDate"
+                      lineageId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Error Output].Columns[FechaEnvio]"
+                      name="FechaEnvio" />
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Error Output].Columns[Cantidad]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Error Output].Columns[Cantidad]"
+                      name="Cantidad" />
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Error Output].Columns[PrecioUnitario]"
+                      dataType="numeric"
+                      lineageId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Error Output].Columns[PrecioUnitario]"
+                      name="PrecioUnitario"
+                      precision="10"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Error Output].Columns[PorcentajeDescuento]"
+                      dataType="numeric"
+                      lineageId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Error Output].Columns[PorcentajeDescuento]"
+                      name="PorcentajeDescuento"
+                      precision="4"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT_Extraer_Ventas.Paths[OLE DB Source Output]"
+              endId="Package\DFT_Extraer_Ventas\DST_StageVentas.Inputs[OLE DB Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\DFT_Extraer_Ventas\SRC_Ventas.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL_Limpiar_StageVentas"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Limpia la tabla intermedia de ventas antes de cada extraccion."
+      DTS:DTSID="{CB8375BC-9A8B-4CB4-AEF2-B65C85109DE2}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL_Limpiar_StageVentas"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{34A64E80-210A-4CDC-B83A-91DEF9FA2147}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE stg.StgVentas;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL_Procesar_FactVentas"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Resuelve claves dimensionales, calcula medidas y administra la carga transaccional de ventas"
+      DTS:DTSID="{12BB1265-670D-4918-8AA9-E9F646E50387}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL_Procesar_FactVentas"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{34A64E80-210A-4CDC-B83A-91DEF9FA2147}"
+          SQLTask:SqlStatementSource="SET NOCOUNT ON;&#xA;SET XACT_ABORT ON;&#xA;&#xA;BEGIN TRY&#xA;    BEGIN TRANSACTION;&#xA;&#xA;    -- 1. Resolver claves dimensionales y calcular medidas&#xA;    SELECT&#xA;        o.OrdenKey,&#xA;        s.ItemID,&#xA;        p.ProductoKey,&#xA;&#xA;        CASE&#xA;            WHEN ca.ClienteID = ISNULL(s.ClienteID, -1)&#xA;                THEN v.ClienteKey&#xA;            ELSE c.ClienteKey&#xA;        END AS ClienteKey,&#xA;&#xA;        CASE&#xA;            WHEN ea.EmpleadoID = s.EmpleadoID&#xA;                THEN v.EmpleadoKey&#xA;            ELSE e.EmpleadoKey&#xA;        END AS EmpleadoKey,&#xA;&#xA;        su.SucursalKey,&#xA;        fo.FechaKey AS FechaOrdenKey,&#xA;        fr.FechaKey AS FechaRequeridaKey,&#xA;        fe.FechaKey AS FechaEnvioKey,&#xA;&#xA;        s.OrdenID,&#xA;        s.FechaEnvio,&#xA;        s.Cantidad,&#xA;        s.PrecioUnitario,&#xA;        s.PorcentajeDescuento,&#xA;&#xA;        CAST(&#xA;            s.Cantidad * s.PrecioUnitario&#xA;            AS DECIMAL(19, 4)&#xA;        ) AS VentaBruta,&#xA;&#xA;        CAST(&#xA;            s.Cantidad * s.PrecioUnitario&#xA;                * s.PorcentajeDescuento&#xA;            AS DECIMAL(19, 4)&#xA;        ) AS MontoDescuento,&#xA;&#xA;        CAST(&#xA;            s.Cantidad * s.PrecioUnitario&#xA;                * (1 - s.PorcentajeDescuento)&#xA;            AS DECIMAL(19, 4)&#xA;        ) AS VentaNeta&#xA;&#xA;    INTO #VentasProcesadas&#xA;&#xA;    FROM stg.StgVentas AS s&#xA;&#xA;    LEFT JOIN dim.DimOrden AS o&#xA;        ON s.OrdenID = o.OrdenID&#xA;&#xA;    LEFT JOIN dim.DimProducto AS p&#xA;        ON s.ProductoID = p.ProductoID&#xA;&#xA;    LEFT JOIN dim.DimSucursal AS su&#xA;        ON s.SucursalID = su.SucursalID&#xA;&#xA;    LEFT JOIN dim.DimFecha AS fo&#xA;        ON s.FechaOrden = fo.Fecha&#xA;&#xA;    LEFT JOIN dim.DimFecha AS fr&#xA;        ON s.FechaRequerida = fr.Fecha&#xA;&#xA;    LEFT JOIN dim.DimFecha AS fe&#xA;        ON s.FechaEnvio = fe.Fecha&#xA;&#xA;    LEFT JOIN fact.FactVentas AS v&#xA;        ON o.OrdenKey = v.OrdenKey&#xA;        AND s.ItemID = v.ItemID&#xA;&#xA;    LEFT JOIN dim.DimCliente AS ca&#xA;        ON v.ClienteKey = ca.ClienteKey&#xA;&#xA;    LEFT JOIN dim.DimEmpleado AS ea&#xA;        ON v.EmpleadoKey = ea.EmpleadoKey&#xA;&#xA;    -- Resolver version SCD2 del cliente&#xA;    OUTER APPLY (&#xA;        SELECT TOP (1)&#xA;            dc.ClienteKey&#xA;        FROM dim.DimCliente AS dc&#xA;        WHERE dc.ClienteID = ISNULL(s.ClienteID, -1)&#xA;        ORDER BY&#xA;            CASE&#xA;                WHEN dc.FechaInicio &lt;&#xA;                    DATEADD(DAY, 1, CAST(s.FechaOrden AS DATETIME2(0)))&#xA;                    THEN 0&#xA;                ELSE 1&#xA;            END,&#xA;            CASE&#xA;                WHEN dc.FechaInicio &lt;&#xA;                    DATEADD(DAY, 1, CAST(s.FechaOrden AS DATETIME2(0)))&#xA;                    THEN dc.FechaInicio&#xA;            END DESC,&#xA;            dc.FechaInicio ASC,&#xA;            dc.ClienteKey ASC&#xA;    ) AS c&#xA;&#xA;    -- Resolver version SCD2 del empleado&#xA;    OUTER APPLY (&#xA;        SELECT TOP (1)&#xA;            de.EmpleadoKey&#xA;        FROM dim.DimEmpleado AS de&#xA;        WHERE de.EmpleadoID = s.EmpleadoID&#xA;        ORDER BY&#xA;            CASE&#xA;                WHEN de.FechaInicio &lt;&#xA;                    DATEADD(DAY, 1, CAST(s.FechaOrden AS DATETIME2(0)))&#xA;                    THEN 0&#xA;                ELSE 1&#xA;            END,&#xA;            CASE&#xA;                WHEN de.FechaInicio &lt;&#xA;                    DATEADD(DAY, 1, CAST(s.FechaOrden AS DATETIME2(0)))&#xA;                    THEN de.FechaInicio&#xA;            END DESC,&#xA;            de.FechaInicio ASC,&#xA;            de.EmpleadoKey ASC&#xA;    ) AS e;&#xA;&#xA;    -- 2. Validar integridad dimensional&#xA;    IF EXISTS (&#xA;        SELECT 1&#xA;        FROM #VentasProcesadas&#xA;        WHERE OrdenKey IS NULL&#xA;            OR ProductoKey IS NULL&#xA;            OR ClienteKey IS NULL&#xA;            OR EmpleadoKey IS NULL&#xA;            OR SucursalKey IS NULL&#xA;            OR FechaOrdenKey IS NULL&#xA;            OR FechaRequeridaKey IS NULL&#xA;            OR (&#xA;                FechaEnvio IS NOT NULL&#xA;                AND FechaEnvioKey IS NULL&#xA;            )&#xA;    )&#xA;    BEGIN&#xA;        THROW 50001,&#xA;            'Existen ventas con claves dimensionales sin resolver.',&#xA;            1;&#xA;    END;&#xA;&#xA;    -- 3. Actualizar ventas existentes que presentan cambios&#xA;    UPDATE v&#xA;    SET&#xA;        v.ProductoKey = p.ProductoKey,&#xA;        v.ClienteKey = p.ClienteKey,&#xA;        v.EmpleadoKey = p.EmpleadoKey,&#xA;        v.SucursalKey = p.SucursalKey,&#xA;        v.FechaOrdenKey = p.FechaOrdenKey,&#xA;        v.FechaRequeridaKey = p.FechaRequeridaKey,&#xA;        v.FechaEnvioKey = p.FechaEnvioKey,&#xA;        v.Cantidad = p.Cantidad,&#xA;        v.PrecioUnitario = p.PrecioUnitario,&#xA;        v.PorcentajeDescuento = p.PorcentajeDescuento,&#xA;        v.VentaBruta = p.VentaBruta,&#xA;        v.MontoDescuento = p.MontoDescuento,&#xA;        v.VentaNeta = p.VentaNeta&#xA;&#xA;    FROM fact.FactVentas AS v&#xA;&#xA;    INNER JOIN #VentasProcesadas AS p&#xA;        ON v.OrdenKey = p.OrdenKey&#xA;        AND v.ItemID = p.ItemID&#xA;&#xA;    WHERE EXISTS (&#xA;        SELECT&#xA;            p.ProductoKey,&#xA;            p.ClienteKey,&#xA;            p.EmpleadoKey,&#xA;            p.SucursalKey,&#xA;            p.FechaOrdenKey,&#xA;            p.FechaRequeridaKey,&#xA;            p.FechaEnvioKey,&#xA;            p.Cantidad,&#xA;            p.PrecioUnitario,&#xA;            p.PorcentajeDescuento,&#xA;            p.VentaBruta,&#xA;            p.MontoDescuento,&#xA;            p.VentaNeta&#xA;&#xA;        EXCEPT&#xA;&#xA;        SELECT&#xA;            v.ProductoKey,&#xA;            v.ClienteKey,&#xA;            v.EmpleadoKey,&#xA;            v.SucursalKey,&#xA;            v.FechaOrdenKey,&#xA;            v.FechaRequeridaKey,&#xA;            v.FechaEnvioKey,&#xA;            v.Cantidad,&#xA;            v.PrecioUnitario,&#xA;            v.PorcentajeDescuento,&#xA;            v.VentaBruta,&#xA;            v.MontoDescuento,&#xA;            v.VentaNeta&#xA;    );&#xA;&#xA;    -- 4. Insertar nuevas lineas de venta&#xA;    INSERT INTO fact.FactVentas (&#xA;        OrdenKey,&#xA;        ItemID,&#xA;        ProductoKey,&#xA;        ClienteKey,&#xA;        EmpleadoKey,&#xA;        SucursalKey,&#xA;        FechaOrdenKey,&#xA;        FechaRequeridaKey,&#xA;        FechaEnvioKey,&#xA;        Cantidad,&#xA;        PrecioUnitario,&#xA;        PorcentajeDescuento,&#xA;        VentaBruta,&#xA;        MontoDescuento,&#xA;        VentaNeta&#xA;    )&#xA;    SELECT&#xA;        p.OrdenKey,&#xA;        p.ItemID,&#xA;        p.ProductoKey,&#xA;        p.ClienteKey,&#xA;        p.EmpleadoKey,&#xA;        p.SucursalKey,&#xA;        p.FechaOrdenKey,&#xA;        p.FechaRequeridaKey,&#xA;        p.FechaEnvioKey,&#xA;        p.Cantidad,&#xA;        p.PrecioUnitario,&#xA;        p.PorcentajeDescuento,&#xA;        p.VentaBruta,&#xA;        p.MontoDescuento,&#xA;        p.VentaNeta&#xA;    FROM #VentasProcesadas AS p&#xA;    WHERE NOT EXISTS (&#xA;        SELECT 1&#xA;        FROM fact.FactVentas AS v&#xA;        WHERE v.OrdenKey = p.OrdenKey&#xA;            AND v.ItemID = p.ItemID&#xA;    );&#xA;&#xA;    DROP TABLE #VentasProcesadas;&#xA;&#xA;    COMMIT TRANSACTION;&#xA;&#xA;END TRY&#xA;BEGIN CATCH&#xA;&#xA;    IF @@TRANCOUNT &gt; 0&#xA;        ROLLBACK TRANSACTION;&#xA;&#xA;    THROW;&#xA;&#xA;END CATCH;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{695A42FA-B692-4FE8-8AD7-AFEC3CEBD507}"
+      DTS:From="Package\SQL_Limpiar_StageVentas"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\DFT_Extraer_Ventas" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{8DE6E099-296C-40C3-A017-88AB83FC447A}"
+      DTS:From="Package\DFT_Extraer_Ventas"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\SQL_Procesar_FactVentas" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="202,42"
+          Id="Package\SQL_Limpiar_StageVentas"
+          TopLeft="280,96" />
+        <NodeLayout
+          Size="175,42"
+          Id="Package\DFT_Extraer_Ventas"
+          TopLeft="293,200" />
+        <NodeLayout
+          Size="201,42"
+          Id="Package\SQL_Procesar_FactVentas"
+          TopLeft="278,303" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="380.75,138">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,62"
+              Start="0,0"
+              End="0,54.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,54.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="379.5,242">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,61"
+              Start="0,0"
+              End="0,53.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,53.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DFT_Extraer_Ventas">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="136,42"
+          Id="Package\DFT_Extraer_Ventas\SRC_Ventas"
+          TopLeft="190,63" />
+        <NodeLayout
+          Size="171,42"
+          Id="Package\DFT_Extraer_Ventas\DST_StageVentas"
+          TopLeft="170,179" />
+        <EdgeLayout
+          Id="Package\DFT_Extraer_Ventas.Paths[OLE DB Source Output]"
+          TopLeft="256.75,105">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,74"
+              Start="0,0"
+              End="0,66.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,66.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Extraer_Ventas\SRC_Ventas">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Extraer_Ventas\DST_StageVentas">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

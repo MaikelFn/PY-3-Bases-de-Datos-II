@@ -35,6 +35,7 @@
           <SSIS:Package SSIS:Name="04_DimCliente.dtsx" SSIS:EntryPoint="1" />
           <SSIS:Package SSIS:Name="05_DimEmpleado.dtsx" SSIS:EntryPoint="1" />
           <SSIS:Package SSIS:Name="06_DimOrden.dtsx" SSIS:EntryPoint="1" />
+          <SSIS:Package SSIS:Name="07_FactVentas.dtsx" SSIS:EntryPoint="1" />
         </SSIS:Packages>
         <SSIS:ConnectionManagers>
           <SSIS:ConnectionManager SSIS:Name="CM_Origen_BikeStores.conmgr" />
@@ -376,6 +377,22 @@
                 <SSIS:Property SSIS:Name="VersionGUID">{1BC416EC-707C-4821-A75C-D36F6FBB6B12}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">Carga y actualizacion de estados de ordenes mediante SCD1.</SSIS:Property>
+                <SSIS:Property SSIS:Name="ProtectionLevel">0</SSIS:Property>
+              </SSIS:Properties>
+              <SSIS:Parameters />
+            </SSIS:PackageMetaData>
+            <SSIS:PackageMetaData SSIS:Name="07_FactVentas.dtsx">
+              <SSIS:Properties>
+                <SSIS:Property SSIS:Name="ID">{C6FC779C-4FA0-421B-8D86-06EF8308EE33}</SSIS:Property>
+                <SSIS:Property SSIS:Name="Name">07_FactVentas</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">9</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionComments">
+                </SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{3CF7930F-9AB4-47F8-9FBE-0C2053B30EB9}</SSIS:Property>
+                <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
+                <SSIS:Property SSIS:Name="Description">Extraccion y carga transaccional de hechos de ventas con resolucion de claves dimensionales.</SSIS:Property>
                 <SSIS:Property SSIS:Name="ProtectionLevel">0</SSIS:Property>
               </SSIS:Properties>
               <SSIS:Parameters />
