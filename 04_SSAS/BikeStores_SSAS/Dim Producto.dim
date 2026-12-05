@@ -1,0 +1,293 @@
+﻿<Dimension xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="2fe46fc6-8a75-42de-ae27-252492460a69" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>Dim Producto</ID>
+  <Name>Dim Producto</Name>
+  <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+  <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+  <Annotations>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramLayout</Name>
+      <Value>
+        <dds xmlns="">
+          <diagram fontclsid="{0BE35203-8F91-11CE-9DE3-00AA004BB851}" mouseiconclsid="{0BE35204-8F91-11CE-9DE3-00AA004BB851}" defaultlayout="MSDDS.Rectilinear" defaultlineroute="MSDDS.Rectilinear" version="7" nextobject="2" scale="100" pagebreakanchorx="0" pagebreakanchory="0" pagebreaksizex="0" pagebreaksizey="0" scrollleft="-4385" scrolltop="-6522" gridx="150" gridy="150" marginx="5000" marginy="5000" zoom="100" x="12197" y="17886" backcolor="2039583" defaultpersistence="2" PrintPageNumbersMode="3" PrintMarginTop="0" PrintMarginBottom="635" PrintMarginLeft="0" PrintMarginRight="0" marqueeselectionmode="0" mousepointer="0" snaptogrid="0" autotypeannotation="1" showscrollbars="0" viewpagebreaks="0" donotforceconnectorsbehindshapes="1" backpictureclsid="{00000000-0000-0000-0000-000000000000}">
+            <font>
+              <ddsxmlobjectstreamwrapper binary="01000000900144420100065461686f6d61" />
+            </font>
+            <mouseicon>
+              <ddsxmlobjectstreamwrapper binary="6c74000000000000" />
+            </mouseicon>
+          </diagram>
+          <layoutmanager>
+            <ddsxmlobj />
+          </layoutmanager>
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="DimProducto" left="20" top="0" logicalid="1" controlid="1" masterid="0" hint1="0" hint2="0" width="3387" height="4842" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobjectstreaminitwrapper binary="000e00003b0d0000ea120000" />
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dim_DimProducto" vartype="8" />
+              </ddsxmlobj>
+            </layoutobject>
+            <shape groupshapeid="0" groupnode="0" />
+          </ddscontrol>
+        </dds>
+      </Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ShowFriendlyNames</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ShowRelationshipNames</Name>
+      <Value>false</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:UseDiagramDefaultLayout</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramViewPortLeft</Name>
+      <Value>-4385</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramViewPortTop</Name>
+      <Value>-6522</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramBoundingLeft</Name>
+      <Value>20</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramBoundingTop</Name>
+      <Value>0</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramZoom</Name>
+      <Value>100</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ARDiagramLayout</Name>
+      <Value>
+        <DiagramLayout ZoomPercent="100" ViewPortX="0" ViewPortY="0" xmlns="">
+          <Shapes NodeWidth="138">
+            <Shape Id="Producto Key" Expanded="true">
+              <Attributes>
+                <Attribute Id="Producto Key" />
+                <Attribute Id="Anio Modelo" />
+                <Attribute Id="Producto ID" />
+                <Attribute Id="Precio Lista" />
+              </Attributes>
+              <Position x="20" y="20" />
+            </Shape>
+            <Shape Id="Nombre Categoria" Expanded="false">
+              <Attributes>
+                <Attribute Id="Nombre Categoria" />
+              </Attributes>
+              <Position x="197" y="20" />
+            </Shape>
+            <Shape Id="Nombre Marca" Expanded="false">
+              <Attributes>
+                <Attribute Id="Nombre Marca" />
+              </Attributes>
+              <Position x="197" y="68" />
+            </Shape>
+          </Shapes>
+        </DiagramLayout>
+      </Value>
+    </Annotation>
+  </Annotations>
+  <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+  <State>Unprocessed</State>
+  <Source xsi:type="DataSourceViewBinding" dwd:design-time-name="f6e36c11-df42-481d-a398-43d393bbaab8">
+    <DataSourceViewID>BikeStores_DSV</DataSourceViewID>
+  </Source>
+  <ErrorConfiguration dwd:design-time-name="92c290e7-3571-4210-ad08-4659f84bf311">
+    <KeyNotFound>ReportAndStop</KeyNotFound>
+    <KeyDuplicate>ReportAndStop</KeyDuplicate>
+    <NullKeyNotAllowed>ReportAndStop</NullKeyNotAllowed>
+  </ErrorConfiguration>
+  <CurrentStorageMode>Molap</CurrentStorageMode>
+  <Attributes>
+    <Attribute dwd:design-time-name="89ab94aa-babd-40be-83fe-4633d520ec7b">
+      <ID>Producto Key</ID>
+      <Name>Producto</Name>
+      <Description>Identificador único del producto en el Data Warehouse</Description>
+      <Usage>Key</Usage>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="22cfcf22-6138-4719-8de7-d94f2cadc4b7">
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="e6f3f5b0-f24d-47bd-aa51-d5a05dba8ed9">
+            <TableID>dim_DimProducto</TableID>
+            <ColumnID>ProductoKey</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="3c7a1228-0c09-471e-87d0-3e2af0b24764">
+        <DataType>WChar</DataType>
+        <DataSize>255</DataSize>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="25ff8c5c-e79f-4ec7-a4c5-e4c70b31ed85">
+          <TableID>dim_DimProducto</TableID>
+          <ColumnID>NombreProducto</ColumnID>
+        </Source>
+      </NameColumn>
+      <AttributeRelationships>
+        <AttributeRelationship dwd:design-time-name="9b44f0c5-bcd8-4d69-bbc0-b6b71f7a3daa">
+          <AttributeID>Producto ID</AttributeID>
+          <Name>ID Producto</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="64e10932-d5c7-4a36-ab37-5916b4b2ece9">
+          <AttributeID>Nombre Marca</AttributeID>
+          <Name>Marca</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="bcc61b62-4b68-4e11-ada9-779fbe6913d5">
+          <AttributeID>Nombre Categoria</AttributeID>
+          <Name>Categoría</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="b4580eed-3ae2-46b0-9665-95a23f6318c1">
+          <AttributeID>Anio Modelo</AttributeID>
+          <Name>Año Modelo</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="95f8a338-5f00-471a-9bb7-fbc6616f648f">
+          <AttributeID>Precio Lista</AttributeID>
+          <Name>Precio Lista</Name>
+        </AttributeRelationship>
+      </AttributeRelationships>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="bdac72ea-f619-49e0-9369-c84a1f9b89cc">
+      <ID>Producto ID</ID>
+      <Name>ID Producto</Name>
+      <Description>Identificador del producto en la base de datos de origen</Description>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="dd78b8bb-e976-4720-bec2-25de976db8ac">
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="9c505d4f-969e-4ef7-a28e-47c1ba5136d4">
+            <TableID>dim_DimProducto</TableID>
+            <ColumnID>ProductoID</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="dde8b9b8-2e9b-4947-931a-7f44080633f9">
+      <ID>Nombre Marca</ID>
+      <Name>Marca</Name>
+      <Description>Marca comercial del producto</Description>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="714884ad-0caf-41d6-b9e3-efd3bac131d9">
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="b5bc851e-1cca-4769-8692-84fe41a96cc9">
+            <TableID>dim_DimProducto</TableID>
+            <ColumnID>MarcaID</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="0ae243c3-a7f7-49a9-bf60-92172748be84">
+        <DataType>WChar</DataType>
+        <DataSize>255</DataSize>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="f3d9c474-21c8-449b-b4fc-8d7cf9edaa01">
+          <TableID>dim_DimProducto</TableID>
+          <ColumnID>NombreMarca</ColumnID>
+        </Source>
+      </NameColumn>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="27a1dd7c-765d-4b3b-9bc7-517f6a6f990c">
+      <ID>Nombre Categoria</ID>
+      <Name>Categoría</Name>
+      <Description>Categoría comercial del producto</Description>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="61c78e86-363e-41e0-acdf-5abf8ba42ed0">
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="aad07dfd-fcba-4f9e-9f99-f95224c089be">
+            <TableID>dim_DimProducto</TableID>
+            <ColumnID>CategoriaID</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="5e112434-2e4c-4e82-ae0a-c2bb2f3bb0a6">
+        <DataType>WChar</DataType>
+        <DataSize>255</DataSize>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="09ecd828-b287-47fa-84fc-ceb68e77bcb5">
+          <TableID>dim_DimProducto</TableID>
+          <ColumnID>NombreCategoria</ColumnID>
+        </Source>
+      </NameColumn>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="5329ce8e-c2b7-446c-b4db-803029c48305">
+      <ID>Anio Modelo</ID>
+      <Name>Año Modelo</Name>
+      <Description>Año del modelo del producto</Description>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="bcca5bc1-43f4-4e9b-9cb6-baab8e73d90a">
+          <DataType>SmallInt</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="23c74e95-488f-4a68-9693-f0d9aaab363f">
+            <TableID>dim_DimProducto</TableID>
+            <ColumnID>AnioModelo</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="34825d1b-3fb6-4f2c-b323-a5595595573b">
+      <ID>Precio Lista</ID>
+      <Name>Precio Lista</Name>
+      <Description>Precio de lista del producto</Description>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="9ee8c6ab-3274-4ead-bb5a-2ad4b7403d0e">
+          <DataType>Double</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="9710c7d4-2621-4b0d-b4d4-d9ff6c7c01e2">
+            <TableID>dim_DimProducto</TableID>
+            <ColumnID>PrecioLista</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+  </Attributes>
+  <Hierarchies>
+    <Hierarchy dwd:design-time-name="cda04496-1d53-4e88-814a-2fd27480269e">
+      <ID>Jerarquía</ID>
+      <Name>Productos por Categoría</Name>
+      <Levels>
+        <Level dwd:design-time-name="687bca11-188f-4abc-89d3-84a621ccc7b3">
+          <ID>Categoría</ID>
+          <Name>Categoría</Name>
+          <SourceAttributeID>Nombre Categoria</SourceAttributeID>
+        </Level>
+        <Level dwd:design-time-name="21f04212-b8d0-41e2-b7aa-0b68070856f6">
+          <ID>Producto</ID>
+          <Name>Producto</Name>
+          <SourceAttributeID>Producto Key</SourceAttributeID>
+        </Level>
+      </Levels>
+    </Hierarchy>
+    <Hierarchy dwd:design-time-name="8fcc4354-8dfd-42f5-bfa2-df2837a19063">
+      <ID>Jerarquía 1</ID>
+      <Name>Productos por Marca</Name>
+      <Levels>
+        <Level dwd:design-time-name="889108d1-8434-451e-be19-c6c95baf7873">
+          <ID>Marca</ID>
+          <Name>Marca</Name>
+          <SourceAttributeID>Nombre Marca</SourceAttributeID>
+        </Level>
+        <Level dwd:design-time-name="fcacf642-7804-4e62-b89c-e254aacde1b6">
+          <ID>Producto</ID>
+          <Name>Producto</Name>
+          <SourceAttributeID>Producto Key</SourceAttributeID>
+        </Level>
+      </Levels>
+    </Hierarchy>
+  </Hierarchies>
+  <ddl300:ProcessingState>Unprocessed</ddl300:ProcessingState>
+</Dimension>
