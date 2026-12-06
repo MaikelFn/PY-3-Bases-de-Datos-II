@@ -17,6 +17,16 @@
         </ProjectItem>
       </Dependencies>
     </ProjectItem>
+    <ProjectItem>
+      <Name>BikeStores_OLAP.cube</Name>
+      <FullPath>BikeStores_OLAP.cube</FullPath>
+      <Dependencies>
+        <ProjectItem>
+          <Name>BikeStores_OLAP.partitions</Name>
+          <FullPath>BikeStores_OLAP.partitions</FullPath>
+        </ProjectItem>
+      </Dependencies>
+    </ProjectItem>
   </Cubes>
   <Dimensions>
     <ProjectItem>
