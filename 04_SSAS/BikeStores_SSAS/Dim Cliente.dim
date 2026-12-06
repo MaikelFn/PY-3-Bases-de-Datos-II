@@ -1,14 +1,14 @@
-﻿<Dimension xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="a566c479-1985-4bfc-a637-4b976cd48090" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+﻿<Dimension xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="15cca65e-e3b2-4994-a51a-5c14f80c26a9" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
   <ID>Dim Cliente</ID>
   <Name>Dim Cliente</Name>
-  <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
-  <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+  <CreatedTimestamp>0001-01-01T06:00:00Z</CreatedTimestamp>
+  <LastSchemaUpdate>0001-01-01T06:00:00Z</LastSchemaUpdate>
   <Annotations>
     <Annotation>
       <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramLayout</Name>
       <Value>
         <dds xmlns="">
-          <diagram fontclsid="{0BE35203-8F91-11CE-9DE3-00AA004BB851}" mouseiconclsid="{0BE35204-8F91-11CE-9DE3-00AA004BB851}" defaultlayout="MSDDS.Rectilinear" defaultlineroute="MSDDS.Rectilinear" version="7" nextobject="2" scale="100" pagebreakanchorx="0" pagebreakanchory="0" pagebreaksizex="0" pagebreaksizey="0" scrollleft="-4398" scrolltop="-6443" gridx="150" gridy="150" marginx="5000" marginy="5000" zoom="100" x="6800" y="17886" backcolor="2039583" defaultpersistence="2" PrintPageNumbersMode="3" PrintMarginTop="0" PrintMarginBottom="635" PrintMarginLeft="0" PrintMarginRight="0" marqueeselectionmode="0" mousepointer="0" snaptogrid="0" autotypeannotation="1" showscrollbars="1" viewpagebreaks="0" donotforceconnectorsbehindshapes="1" backpictureclsid="{00000000-0000-0000-0000-000000000000}">
+          <diagram fontclsid="{0BE35203-8F91-11CE-9DE3-00AA004BB851}" mouseiconclsid="{0BE35204-8F91-11CE-9DE3-00AA004BB851}" defaultlayout="MSDDS.Rectilinear" defaultlineroute="MSDDS.Rectilinear" version="7" nextobject="3" scale="100" pagebreakanchorx="0" pagebreakanchory="0" pagebreaksizex="0" pagebreaksizey="0" scrollleft="-4398" scrolltop="-6443" gridx="150" gridy="150" marginx="5000" marginy="5000" zoom="100" x="6800" y="17886" backcolor="2039583" defaultpersistence="2" PrintPageNumbersMode="3" PrintMarginTop="0" PrintMarginBottom="635" PrintMarginLeft="0" PrintMarginRight="0" marqueeselectionmode="0" mousepointer="0" snaptogrid="0" autotypeannotation="1" showscrollbars="1" viewpagebreaks="0" donotforceconnectorsbehindshapes="1" backpictureclsid="{00000000-0000-0000-0000-000000000000}">
             <font>
               <ddsxmlobjectstreamwrapper binary="01000000900144420100065461686f6d61" />
             </font>
@@ -19,7 +19,7 @@
           <layoutmanager>
             <ddsxmlobj />
           </layoutmanager>
-          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="DimCliente" left="1025" top="-3440" logicalid="1" controlid="1" masterid="0" hint1="0" hint2="0" width="3360" height="5000" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="DimCliente" left="1025" top="-3440" logicalid="2" controlid="1" masterid="0" hint1="0" hint2="0" width="3360" height="5000" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
             <control>
               <ddsxmlobjectstreaminitwrapper binary="000e0000200d000088130000" />
             </control>
@@ -102,79 +102,80 @@
       </Value>
     </Annotation>
   </Annotations>
-  <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+  <LastProcessed>0001-01-01T06:00:00Z</LastProcessed>
   <State>Unprocessed</State>
-  <Source xsi:type="DataSourceViewBinding" dwd:design-time-name="be7de7b3-a19c-4e3d-929a-ff56efbc10c0">
+  <Source xsi:type="DataSourceViewBinding" dwd:design-time-name="e35199c7-5c55-4e57-8d67-574dd4512ad7">
     <DataSourceViewID>BikeStores_DSV</DataSourceViewID>
   </Source>
-  <ErrorConfiguration dwd:design-time-name="9a63ed21-2f63-4f27-b760-8c26744a2cd8">
+  <Type>Geography</Type>
+  <ErrorConfiguration dwd:design-time-name="6220bf7f-a0c8-4892-931d-168e544d116a">
     <KeyNotFound>ReportAndStop</KeyNotFound>
     <KeyDuplicate>ReportAndStop</KeyDuplicate>
     <NullKeyNotAllowed>ReportAndStop</NullKeyNotAllowed>
   </ErrorConfiguration>
   <CurrentStorageMode>Molap</CurrentStorageMode>
   <Attributes>
-    <Attribute dwd:design-time-name="2d9994b9-55b4-4da5-81c1-94e323f9f3a0">
+    <Attribute dwd:design-time-name="8d74d16c-1a37-4c8c-bd7b-fbc150c2ba2c">
       <ID>Cliente Key</ID>
       <Name>Cliente</Name>
       <Description>Identificador único de la versión histórica del cliente en el Data Warehouse</Description>
       <Usage>Key</Usage>
       <KeyColumns>
-        <KeyColumn dwd:design-time-name="4e0ca1ae-f07e-4950-9dae-251d1e4dae65">
+        <KeyColumn dwd:design-time-name="621b3395-75d4-4937-ae55-8f99a223ef94">
           <DataType>Integer</DataType>
-          <Source xsi:type="ColumnBinding" dwd:design-time-name="fc6a8d72-6a0a-42ca-9fa5-e6a981edc348">
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="7a044ede-b070-4e06-8389-eebafcc9f136">
             <TableID>dim_DimCliente</TableID>
             <ColumnID>ClienteKey</ColumnID>
           </Source>
         </KeyColumn>
       </KeyColumns>
-      <NameColumn dwd:design-time-name="395543f5-acbc-4adb-a89f-5024d87bc030">
+      <NameColumn dwd:design-time-name="126c58cf-85ad-4996-8cf0-b96584206e40">
         <DataType>WChar</DataType>
         <DataSize>511</DataSize>
-        <Source xsi:type="ColumnBinding" dwd:design-time-name="cef0fa63-dd28-4363-a74e-0f78b7ed78b7">
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="990a3dbf-1fb9-49d0-bf59-cbaac37589c7">
           <TableID>dim_DimCliente</TableID>
           <ColumnID>NombreCompleto</ColumnID>
         </Source>
       </NameColumn>
       <AttributeRelationships>
-        <AttributeRelationship dwd:design-time-name="8e65ab55-bc17-46b4-b03a-35996d5c8cf1">
+        <AttributeRelationship dwd:design-time-name="305587d2-bfd4-4a7d-bb1e-1ab6636f699b">
           <AttributeID>Cliente ID</AttributeID>
           <RelationshipType>Rigid</RelationshipType>
           <Name>ID Cliente</Name>
         </AttributeRelationship>
-        <AttributeRelationship dwd:design-time-name="9a67d94c-6070-48c2-aef1-496a0630b6ac">
+        <AttributeRelationship dwd:design-time-name="478e8046-795c-4a3f-865f-776da6ff9598">
           <AttributeID>Nombre Completo</AttributeID>
           <Name>Nombre Completo</Name>
         </AttributeRelationship>
-        <AttributeRelationship dwd:design-time-name="e972dd45-9fa5-41c6-9f4e-fb5ca923c5b7">
+        <AttributeRelationship dwd:design-time-name="aafcf48d-feca-4f03-84bf-c030f53a2524">
           <AttributeID>Telefono</AttributeID>
           <Name>Telefono</Name>
         </AttributeRelationship>
-        <AttributeRelationship dwd:design-time-name="1b554c55-d167-430a-b9c8-82c6f67aaa0e">
+        <AttributeRelationship dwd:design-time-name="34853e1c-0b95-49f9-a396-22d00745bc63">
           <AttributeID>Correo</AttributeID>
           <Name>Correo</Name>
         </AttributeRelationship>
-        <AttributeRelationship dwd:design-time-name="14094750-317d-4663-a08a-6babe994fcbf">
+        <AttributeRelationship dwd:design-time-name="ae2c2a69-6aa6-4b2f-b4a4-02d240c79393">
           <AttributeID>Direccion</AttributeID>
           <Name>Direccion</Name>
         </AttributeRelationship>
-        <AttributeRelationship dwd:design-time-name="3db421dc-a189-404e-9deb-e9fed29e7a20">
+        <AttributeRelationship dwd:design-time-name="a11bc66c-de0e-4a60-86ce-936666197f5e">
           <AttributeID>Ciudad</AttributeID>
           <Name>Ciudad</Name>
         </AttributeRelationship>
-        <AttributeRelationship dwd:design-time-name="1b723469-fffa-4f52-a730-3fbadc7f01ce">
+        <AttributeRelationship dwd:design-time-name="cd6f996b-5762-4749-a9ee-0c02f4111bdc">
           <AttributeID>Codigo Postal</AttributeID>
           <Name>Codigo Postal</Name>
         </AttributeRelationship>
-        <AttributeRelationship dwd:design-time-name="360d275e-042f-4582-b52f-b612380fb59b">
+        <AttributeRelationship dwd:design-time-name="46454b47-aa08-46a7-8e4e-b2cfc6f8aed8">
           <AttributeID>Fecha Inicio</AttributeID>
           <Name>Fecha Inicio</Name>
         </AttributeRelationship>
-        <AttributeRelationship dwd:design-time-name="2cb9426c-f398-4185-9744-066b481a691e">
+        <AttributeRelationship dwd:design-time-name="41ec9f5d-75c2-45bc-89ff-82b3849e6df0">
           <AttributeID>Fecha Fin</AttributeID>
           <Name>Fecha Fin</Name>
         </AttributeRelationship>
-        <AttributeRelationship dwd:design-time-name="a5996447-fa8b-4794-ac1f-96b25fade638">
+        <AttributeRelationship dwd:design-time-name="e320f97a-b3a0-403f-b44d-e3d5e51ac92b">
           <AttributeID>Es Actual</AttributeID>
           <Name>Es Actual</Name>
         </AttributeRelationship>
@@ -182,14 +183,14 @@
       <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
       <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
     </Attribute>
-    <Attribute dwd:design-time-name="109ea978-c420-44ce-bce1-2196b8cbaadf">
+    <Attribute dwd:design-time-name="6d4aefc2-58fd-4248-b817-23710aa0428a">
       <ID>Cliente ID</ID>
       <Name>ID Cliente</Name>
       <Description>Identificador del cliente en la base de datos de origen</Description>
       <KeyColumns>
-        <KeyColumn dwd:design-time-name="9d4e2eea-e0a2-4f9a-afe9-d1e4b25f17db">
+        <KeyColumn dwd:design-time-name="c7f9198c-fce2-4348-9d33-340323e95d4a">
           <DataType>Integer</DataType>
-          <Source xsi:type="ColumnBinding" dwd:design-time-name="8bd2d1b7-89fe-409c-a623-d8a967d4dd45">
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="e339c927-447b-485f-964b-a8b1fac6c94c">
             <TableID>dim_DimCliente</TableID>
             <ColumnID>ClienteID</ColumnID>
           </Source>
@@ -199,15 +200,15 @@
       <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
       <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
     </Attribute>
-    <Attribute dwd:design-time-name="043e547f-0aba-4ea5-9f57-490d5e25d97b">
+    <Attribute dwd:design-time-name="b6ab1341-68cb-43ff-8e7f-c8059bcbf726">
       <ID>Nombre Completo</ID>
       <Name>Nombre Completo</Name>
       <Description>Nombre completo del cliente</Description>
       <KeyColumns>
-        <KeyColumn dwd:design-time-name="0b97e19c-17ae-4c16-b7fd-46405611d655">
+        <KeyColumn dwd:design-time-name="d5f61df5-4693-4146-9f73-c8ce6795babb">
           <DataType>WChar</DataType>
           <DataSize>511</DataSize>
-          <Source xsi:type="ColumnBinding" dwd:design-time-name="df584078-204d-4dac-80b3-3ba9d2e495a8">
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="9278010a-d31d-40b2-86be-0e79232a8125">
             <TableID>dim_DimCliente</TableID>
             <ColumnID>NombreCompleto</ColumnID>
           </Source>
@@ -216,15 +217,15 @@
       <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
       <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
     </Attribute>
-    <Attribute dwd:design-time-name="0a67e127-c2fd-4247-8a06-450c8b5ede24">
+    <Attribute dwd:design-time-name="8dc03d11-1538-4ccf-a145-5732bb7da22e">
       <ID>Telefono</ID>
       <Name>Telefono</Name>
       <Description>Número telefónico del cliente</Description>
       <KeyColumns>
-        <KeyColumn dwd:design-time-name="785dc662-b662-4d8d-89a5-46644e7ce049">
+        <KeyColumn dwd:design-time-name="496f1794-a574-438d-8138-5d667d25702c">
           <DataType>WChar</DataType>
           <DataSize>25</DataSize>
-          <Source xsi:type="ColumnBinding" dwd:design-time-name="abb0ea9b-0b41-47fe-9a10-a648a25e006d">
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="6be668cf-a3e3-4164-a8f1-5e551f076450">
             <TableID>dim_DimCliente</TableID>
             <ColumnID>Telefono</ColumnID>
           </Source>
@@ -233,15 +234,15 @@
       <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
       <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
     </Attribute>
-    <Attribute dwd:design-time-name="c8bb8246-d664-44fe-8cfc-60269d5aefe6">
+    <Attribute dwd:design-time-name="93bff260-ad94-4b6e-aeef-61e8705b01cf">
       <ID>Correo</ID>
       <Name>Correo</Name>
       <Description>Correo electrónico del cliente</Description>
       <KeyColumns>
-        <KeyColumn dwd:design-time-name="a4a9a205-d010-44e7-b5fe-079c7a663106">
+        <KeyColumn dwd:design-time-name="3d86c25e-67e0-4b98-898e-637069d97bad">
           <DataType>WChar</DataType>
           <DataSize>255</DataSize>
-          <Source xsi:type="ColumnBinding" dwd:design-time-name="fcf8b4fd-0872-49b9-81f6-a9ce9b5993e0">
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="5e6fa753-9dd4-4511-a2cd-39c9170e0220">
             <TableID>dim_DimCliente</TableID>
             <ColumnID>Correo</ColumnID>
           </Source>
@@ -250,15 +251,15 @@
       <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
       <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
     </Attribute>
-    <Attribute dwd:design-time-name="1fae55c9-b6d3-448d-adc7-e8bed066371e">
+    <Attribute dwd:design-time-name="b08f1ae6-4ce6-47a5-b49b-c14c7186a6dd">
       <ID>Direccion</ID>
       <Name>Direccion</Name>
       <Description>Dirección residencial del cliente</Description>
       <KeyColumns>
-        <KeyColumn dwd:design-time-name="07048bae-1abe-4235-8716-3b5779be9bf2">
+        <KeyColumn dwd:design-time-name="4fe69694-6eed-4395-8579-cc6f996e9631">
           <DataType>WChar</DataType>
           <DataSize>255</DataSize>
-          <Source xsi:type="ColumnBinding" dwd:design-time-name="46dc3f7e-1df5-45a2-81ab-db7554b668c2">
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="321ca125-1338-406a-a9cd-ba1a7b6bc72e">
             <TableID>dim_DimCliente</TableID>
             <ColumnID>Direccion</ColumnID>
           </Source>
@@ -267,39 +268,39 @@
       <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
       <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
     </Attribute>
-    <Attribute dwd:design-time-name="a77183ff-ac56-4120-bb35-a4e3aaeb07d1">
+    <Attribute dwd:design-time-name="ba7ef3f4-3be3-4645-80f5-2b733b8cfca7">
       <ID>Ciudad</ID>
       <Name>Ciudad</Name>
       <Description>Ciudad de residencia del cliente</Description>
       <Type>City</Type>
       <KeyColumns>
-        <KeyColumn dwd:design-time-name="a3a8df4f-841c-4fe4-8eb3-8164f3025e30">
+        <KeyColumn dwd:design-time-name="79168fc5-ff00-4abb-b87d-a60000573017">
           <DataType>WChar</DataType>
           <DataSize>25</DataSize>
-          <Source xsi:type="ColumnBinding" dwd:design-time-name="9fa40b95-3447-4369-bb90-6ead58312c68">
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="45c69291-c179-460d-8936-23e38855d0e1">
             <TableID>dim_DimCliente</TableID>
             <ColumnID>Estado</ColumnID>
           </Source>
         </KeyColumn>
-        <KeyColumn dwd:design-time-name="19ca5b57-a54e-45a9-bef5-4aa0c3d7d4f9">
+        <KeyColumn dwd:design-time-name="8d2856d5-28ff-4b44-af0a-fb83d14d8fab">
           <DataType>WChar</DataType>
           <DataSize>50</DataSize>
-          <Source xsi:type="ColumnBinding" dwd:design-time-name="855f890c-4146-40ac-872d-e14484dc419d">
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="82217844-bf13-48b6-9d55-24a624dd712b">
             <TableID>dim_DimCliente</TableID>
             <ColumnID>Ciudad</ColumnID>
           </Source>
         </KeyColumn>
       </KeyColumns>
-      <NameColumn dwd:design-time-name="9f4d552e-b937-42cd-8668-633627b2c336">
+      <NameColumn dwd:design-time-name="909f2093-ec1a-490d-ba96-f251564d8ffb">
         <DataType>WChar</DataType>
         <DataSize>50</DataSize>
-        <Source xsi:type="ColumnBinding" dwd:design-time-name="be350326-7a06-4709-b9a1-00bbde30fe59">
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="457f2f7f-ec1a-4360-8f77-c3412de84fce">
           <TableID>dim_DimCliente</TableID>
           <ColumnID>Ciudad</ColumnID>
         </Source>
       </NameColumn>
       <AttributeRelationships>
-        <AttributeRelationship dwd:design-time-name="fb7c4e04-3907-46a6-99a9-5625e1c07ff7">
+        <AttributeRelationship dwd:design-time-name="9bca2034-c0e1-4352-a864-e1909ebebac9">
           <AttributeID>Estado</AttributeID>
           <RelationshipType>Rigid</RelationshipType>
           <Name>Estado</Name>
@@ -308,16 +309,16 @@
       <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
       <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
     </Attribute>
-    <Attribute dwd:design-time-name="d075eb78-d578-422b-ad59-a154bed3987a">
+    <Attribute dwd:design-time-name="62b338b1-8886-4740-b8b0-eabeffc6718c">
       <ID>Estado</ID>
       <Name>Estado</Name>
       <Description>Estado de residencia del cliente</Description>
       <Type>StateOrProvince</Type>
       <KeyColumns>
-        <KeyColumn dwd:design-time-name="70644e62-d42a-4065-bc57-9d53a40bf761">
+        <KeyColumn dwd:design-time-name="22dfe0ed-5119-484a-9dc1-4c6cb42e0a6c">
           <DataType>WChar</DataType>
           <DataSize>25</DataSize>
-          <Source xsi:type="ColumnBinding" dwd:design-time-name="5dc5a2e6-27b1-4324-b782-35d06d1e69f0">
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="62bba861-b810-443f-ba2a-55027b3dfc64">
             <TableID>dim_DimCliente</TableID>
             <ColumnID>Estado</ColumnID>
           </Source>
@@ -326,16 +327,16 @@
       <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
       <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
     </Attribute>
-    <Attribute dwd:design-time-name="3ada9a53-65a9-49a1-bf90-a9b21ec042ea">
+    <Attribute dwd:design-time-name="6dd2bea4-d844-4dbe-a4b7-2c123f66d0d8">
       <ID>Codigo Postal</ID>
       <Name>Codigo Postal</Name>
       <Description>Código postal de la residencia del cliente</Description>
       <Type>PostalCode</Type>
       <KeyColumns>
-        <KeyColumn dwd:design-time-name="bce56c6a-8399-4eb6-8957-720a10f2975b">
+        <KeyColumn dwd:design-time-name="b3246734-d452-4789-a992-fce924a6a946">
           <DataType>WChar</DataType>
           <DataSize>5</DataSize>
-          <Source xsi:type="ColumnBinding" dwd:design-time-name="d7548253-83aa-42bc-8338-fc24aaf3a50f">
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="1139ac17-329e-4024-ae65-9dfbcb41747b">
             <TableID>dim_DimCliente</TableID>
             <ColumnID>CodigoPostal</ColumnID>
           </Source>
@@ -344,14 +345,14 @@
       <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
       <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
     </Attribute>
-    <Attribute dwd:design-time-name="ee4cfd46-3614-42b1-9f33-37108544368a">
+    <Attribute dwd:design-time-name="3b280fac-b3c4-4444-8466-56e1a72e6865">
       <ID>Fecha Inicio</ID>
       <Name>Fecha Inicio</Name>
       <Description>Fecha de inicio de vigencia de la versión histórica del cliente</Description>
       <KeyColumns>
-        <KeyColumn dwd:design-time-name="d861e748-67c3-4870-a9b3-cf0cbd712ae1">
+        <KeyColumn dwd:design-time-name="659696bb-bd99-4f89-b48e-7c837201fadf">
           <DataType>Date</DataType>
-          <Source xsi:type="ColumnBinding" dwd:design-time-name="06391976-70e5-4f48-93b7-03b375bde5d4">
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="453b23eb-5671-4020-bd88-1f094dc01f2e">
             <TableID>dim_DimCliente</TableID>
             <ColumnID>FechaInicio</ColumnID>
           </Source>
@@ -361,14 +362,14 @@
       <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
       <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
     </Attribute>
-    <Attribute dwd:design-time-name="96ab317d-6751-423c-b146-bf9954f7f15b">
+    <Attribute dwd:design-time-name="8e1bbceb-f598-44b3-ab29-db1c3a15f3b8">
       <ID>Fecha Fin</ID>
       <Name>Fecha Fin</Name>
       <Description>Fecha de finalización de vigencia de la versión histórica del cliente</Description>
       <KeyColumns>
-        <KeyColumn dwd:design-time-name="1b66d08f-9d2d-4548-85c0-cca3d263cb9c">
+        <KeyColumn dwd:design-time-name="b82a5ba3-f5e2-452a-810b-eb3215abffe6">
           <DataType>Date</DataType>
-          <Source xsi:type="ColumnBinding" dwd:design-time-name="8aa970b8-562a-45b6-8632-6963cf8e1b66">
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="3355065b-973b-447e-9d10-64b1c00fa4c5">
             <TableID>dim_DimCliente</TableID>
             <ColumnID>FechaFin</ColumnID>
           </Source>
@@ -378,14 +379,14 @@
       <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
       <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
     </Attribute>
-    <Attribute dwd:design-time-name="4d035eb7-abe0-4ce3-b05c-cff98c43ea94">
+    <Attribute dwd:design-time-name="baa8e267-7e9e-45f5-855c-a8121d7debcc">
       <ID>Es Actual</ID>
       <Name>Es Actual</Name>
       <Description>Indica si el registro corresponde a la versión vigente del cliente</Description>
       <KeyColumns>
-        <KeyColumn dwd:design-time-name="a345e60e-b634-4776-89c0-36c6f0ba0ac6">
+        <KeyColumn dwd:design-time-name="96ab6cab-eca1-4c11-a5e5-8949162a8149">
           <DataType>Boolean</DataType>
-          <Source xsi:type="ColumnBinding" dwd:design-time-name="caade1bc-6211-4cb8-b73c-6e9dbc52b268">
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="c3751790-519d-4a67-9722-e5fddaebde58">
             <TableID>dim_DimCliente</TableID>
             <ColumnID>EsActual</ColumnID>
           </Source>
@@ -397,21 +398,21 @@
     </Attribute>
   </Attributes>
   <Hierarchies>
-    <Hierarchy dwd:design-time-name="25b668a8-ff89-4753-9389-6ee792fa371b">
+    <Hierarchy dwd:design-time-name="62e3d7e0-1866-42c1-823e-f2c32099034f">
       <ID>Jerarquía</ID>
       <Name>Geografía del Cliente</Name>
       <Levels>
-        <Level dwd:design-time-name="e55e34df-dabf-4c41-81df-8ce940a094f3">
+        <Level dwd:design-time-name="f65178d9-e024-494e-a164-1024ee91d88e">
           <ID>Estado</ID>
           <Name>Estado</Name>
           <SourceAttributeID>Estado</SourceAttributeID>
         </Level>
-        <Level dwd:design-time-name="1ca49523-199f-43cf-8948-cdacaf6930d0">
+        <Level dwd:design-time-name="b848700b-60a1-4ee3-ac9b-f9455633a24d">
           <ID>Ciudad</ID>
           <Name>Ciudad</Name>
           <SourceAttributeID>Ciudad</SourceAttributeID>
         </Level>
-        <Level dwd:design-time-name="0b6fc725-693f-466d-9250-225bda6176c1">
+        <Level dwd:design-time-name="2302784d-f9bd-4e65-a2a8-7d73c08d397c">
           <ID>Cliente</ID>
           <Name>Cliente</Name>
           <SourceAttributeID>Cliente Key</SourceAttributeID>
