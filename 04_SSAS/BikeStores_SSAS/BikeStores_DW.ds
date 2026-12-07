@@ -3,7 +3,7 @@
   <Name>BikeStores_DW</Name>
   <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
   <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
-  <ConnectionString>Provider=MSOLEDBSQL19.1;Data Source=lpc:localhost;Integrated Security=SSPI;Initial Catalog=BikeStores_DW;Trust Server Certificate=True</ConnectionString>
+  <ConnectionString>Provider=MSOLEDBSQL19.1;Data Source=localhost\DEV;Integrated Security=SSPI;Initial Catalog=BikeStores_DW;Trust Server Certificate=True</ConnectionString>
   <ConnectionStringSecurity>Unchanged</ConnectionStringSecurity>
   <ImpersonationInfo>
     <ImpersonationMode>ImpersonateServiceAccount</ImpersonationMode>

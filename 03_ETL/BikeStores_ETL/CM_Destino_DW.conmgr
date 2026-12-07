@@ -11,6 +11,6 @@
     <DTS:ConnectionManager
       DTS:ConnectRetryCount="1"
       DTS:ConnectRetryInterval="5"
-      DTS:ConnectionString="Data Source=lpc:localhost;Initial Catalog=BikeStores_DW;Provider=MSOLEDBSQL19.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-BikeStores_ETL-{34A64E80-210A-4CDC-B83A-91DEF9FA2147}localhost\DEV.BikeStores_DW;Trust Server Certificate=True;" />
+      DTS:ConnectionString="Data Source=localhost\DEV;Initial Catalog=BikeStores_DW;Provider=MSOLEDBSQL19.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-BikeStores_ETL-{34A64E80-210A-4CDC-B83A-91DEF9FA2147}localhost\DEV.BikeStores_DW;Trust Server Certificate=True;" />
   </DTS:ObjectData>
 </DTS:ConnectionManager>

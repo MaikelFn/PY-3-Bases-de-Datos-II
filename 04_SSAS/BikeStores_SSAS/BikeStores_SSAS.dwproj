@@ -74,7 +74,7 @@
           <ConfigurationSetting>
             <Id>BikeStores_DW</Id>
             <Name>BikeStores_DW</Name>
-            <Value xsi:type="xsd:string">Provider=MSOLEDBSQL19.1;Data Source=lpc:localhost;Integrated Security=SSPI;Initial Catalog=BikeStores_DW;Trust Server Certificate=True</Value>
+            <Value xsi:type="xsd:string">Provider=MSOLEDBSQL19.1;Data Source=localhost\DEV;Integrated Security=SSPI;Initial Catalog=BikeStores_DW;Trust Server Certificate=True</Value>
           </ConfigurationSetting>
         </ConnectionMappings>
         <ConnectionSecurityMappings>
