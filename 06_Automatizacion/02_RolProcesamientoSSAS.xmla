@@ -1,0 +1,43 @@
+
+<Batch xmlns="http://schemas.microsoft.com/analysisservices/2003/engine"
+       Transaction="true">
+
+    <Create>
+        <ParentObject>
+            <DatabaseID>BikeStores_SSAS</DatabaseID>
+        </ParentObject>
+
+        <ObjectDefinition>
+            <Role>
+                <ID>Rol_Procesamiento_ETL</ID>
+                <Name>Rol_Procesamiento_ETL</Name>
+                <Description>
+                    Permite al Agente SQL Server procesar los cubos
+                    despues de ejecutar el ETL.
+                </Description>
+
+                <Members>
+                    <Member>
+                        <Name>NT SERVICE\SQLAgent$DEV</Name>
+                    </Member>
+                </Members>
+            </Role>
+        </ObjectDefinition>
+    </Create>
+
+    <Create>
+        <ParentObject>
+            <DatabaseID>BikeStores_SSAS</DatabaseID>
+        </ParentObject>
+
+        <ObjectDefinition>
+            <DatabasePermission>
+                <ID>Permiso_Procesamiento_ETL</ID>
+                <Name>Permiso_Procesamiento_ETL</Name>
+                <RoleID>Rol_Procesamiento_ETL</RoleID>
+                <Process>true</Process>
+            </DatabasePermission>
+        </ObjectDefinition>
+    </Create>
+
+</Batch>
